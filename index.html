@@ -6,10 +6,10 @@
 <title>Campus</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#13151d;--panel:#1b1e29;--line:#2d3241;--ink:#efe7d2;--dim:#8f93a3;--acc:#f2b84b;--teal:#5fc9b3}
+:root{--bg:#111318;--panel:#181b23;--line:#262a36;--ink:#efe7d2;--dim:#8a8e9c;--acc:#f2b84b;--acc-soft:#f2b84b18}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{background:#0b0d12 radial-gradient(#1a1d28 1px,transparent 1px) 0 0/14px 14px;color:var(--ink);font:14px/1.5 'Space Grotesk',system-ui,sans-serif;display:flex;justify-content:center;align-items:center}
+body{background:#090b0f radial-gradient(#171a24 1px,transparent 1px) 0 0/14px 14px;color:var(--ink);font:14px/1.5 'Space Grotesk',system-ui,sans-serif;display:flex;justify-content:center;align-items:center}
 #app{width:100%;height:100dvh;max-width:440px;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
 @media(min-width:500px){#app{height:min(100dvh - 32px,860px);border:2px solid var(--line);border-radius:22px;box-shadow:8px 8px 0 #000a}}
 .mono,small,.tag,label,.sec{font-family:'DM Mono',monospace}
@@ -18,90 +18,98 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .logo i{color:var(--acc);font-style:normal;animation:bl 1.2s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.logo i{animation:none}}
-.chip2{font:500 11px 'DM Mono';border:1px solid var(--line);padding:2px 8px;border-radius:10px;color:var(--teal)}
+.chip2{font:500 11px 'DM Mono';border:1px solid var(--line);padding:2px 8px;border-radius:10px;color:var(--dim);background:#ffffff04}
+.chip2.acc{border-color:#f2b84b55;color:var(--acc);background:var(--acc-soft)}
 .ic{background:none;border:2px solid var(--line);border-radius:8px;color:var(--ink);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;position:relative}
-.ic i{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#f0765a}
+.ic i{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 main{flex:1;overflow-y:auto;padding:14px 16px 24px}
 nav{display:flex;border-top:2px solid var(--line);background:var(--bg)}
 nav button{flex:1;padding:8px 0 10px;background:none;border:0;color:var(--dim);font:500 10px 'DM Mono';cursor:pointer;display:grid;justify-items:center;gap:2px}
 nav button.on{color:var(--acc)}
 nav button.on svg{stroke-width:2.4}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 h2{font-size:20px;letter-spacing:-.3px}
-.card{--c:var(--acc);background:var(--panel);border:2px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:14px;margin-bottom:16px;box-shadow:3px 3px 0 #0b0d12}
-.card.pin{background:#231f16}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px;box-shadow:3px 3px 0 #090b0f}
+.card.pin{background:#1e1c16;border-color:#3a3220;border-left:4px solid var(--acc)}
 .meta{display:flex;align-items:center;gap:10px}
 .who{flex:1;line-height:1.2}.who small{display:block;color:var(--dim);font-size:11px}
-.av{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#14161c;font-weight:700;flex:none;border:2px solid #0b0d12}
-.tag{border:1px solid var(--c);color:var(--c);padding:0 7px;font-size:11px;border-radius:4px;white-space:nowrap;background:#0003}
+.av{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#222633;color:var(--ink);font-weight:700;flex:none;border:1.5px solid #353a4a}
+.av.off{background:var(--acc-soft);color:var(--acc);border-color:#f2b84b55}
+.tag{border:1px solid var(--line);color:var(--dim);padding:1px 7px;font-size:11px;border-radius:4px;white-space:nowrap;background:#111318}
+.tag.acc{border-color:#f2b84b55;color:var(--acc);background:var(--acc-soft)}
 .card h3{font-size:16px;margin:10px 0 4px;line-height:1.3}
-.card p{color:#bdb8a8;font-size:13px}
+.card p{color:#b6b2a6;font-size:13px}
 .stub{position:relative;border-top:2px dashed var(--line);margin:14px -14px -14px -14px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px}
 .stub::before,.stub::after{content:'';position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
 .stub::before{left:-11px}.stub::after{right:-11px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 14px}
 .chip{flex:none;background:none;border:2px solid var(--line);border-radius:6px;color:var(--dim);padding:2px 10px;font:500 12px 'DM Mono';cursor:pointer}
-.chip.on{border-color:var(--c,var(--acc));color:var(--c,var(--acc));background:#ffffff08}
+.chip.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
 .seg{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0}
 .seg button{flex:1;background:none;border:0;color:var(--dim);padding:8px 0;font:500 13px 'Space Grotesk';cursor:pointer}
 .seg button.on{background:var(--acc);color:#14161c;font-weight:700}
-.btn{background:var(--acc);color:#14161c;border:2px solid #0b0d12;border-radius:8px;padding:6px 14px;font:700 13px 'Space Grotesk';cursor:pointer;box-shadow:2px 2px 0 #0009}
+.btn{background:var(--acc);color:#14161c;border:2px solid #090b0f;border-radius:8px;padding:6px 14px;font:700 13px 'Space Grotesk';cursor:pointer;box-shadow:2px 2px 0 #0009}
 .btn:active{transform:translate(2px,2px);box-shadow:none}
 .btn.g{background:none;color:var(--ink);border-color:var(--line);box-shadow:none;font-weight:500}
-.btn.ok{background:none;color:var(--teal);border-color:var(--teal);box-shadow:none}
+.btn.ok{background:var(--acc-soft);color:var(--acc);border-color:#f2b84b66;box-shadow:none}
 .btn.w{width:100%;padding:10px}
 .row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}
 .fab{position:sticky;bottom:0;display:flex;justify-content:flex-end;pointer-events:none;margin-top:-8px}
 .fab .btn{pointer-events:auto;padding:10px 18px;border-radius:24px}
 .item{display:flex;align-items:center;gap:12px;padding:11px 12px;border:2px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--panel);cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit}
 .item .grow{flex:1;min-width:0}.item small{display:block;color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge{background:#f0765a;color:#14161c;font:700 11px 'DM Mono';border-radius:10px;padding:0 7px}
+.badge{background:var(--acc);color:#14161c;font:700 11px 'DM Mono';border-radius:10px;padding:0 7px}
 .chat{display:flex;flex-direction:column;height:100%}
 .top{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px solid var(--line)}
 .top .grow{flex:1;line-height:1.2}.top small{color:var(--dim);font-size:11px}
 .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
 .b{max-width:80%;padding:7px 11px;border-radius:12px 12px 12px 3px;background:var(--panel);border:2px solid var(--line);align-self:flex-start}
-.b.me{align-self:flex-end;border-radius:12px 12px 3px 12px;border-color:var(--acc);background:#2a2518}
+.b.me{align-self:flex-end;border-radius:12px 12px 3px 12px;border-color:#f2b84b66;background:#231f16}
 .b small{display:block;color:var(--dim);font-size:10px}
 .b .t{text-align:right;margin-top:2px}
 .comp{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--line)}
 .comp input{margin:0;flex:1}
-input,select,textarea{width:100%;background:#0f1117;border:2px solid var(--line);border-radius:8px;color:var(--ink);padding:9px 10px;font:inherit;margin:4px 0 12px}
+input,select,textarea{width:100%;background:#0d0f14;border:2px solid var(--line);border-radius:8px;color:var(--ink);padding:9px 10px;font:inherit;margin:4px 0 12px}
 label{font-size:11px;color:var(--dim)}
 .ov{position:absolute;inset:0;background:#000b;display:flex;align-items:flex-end;z-index:9}
 .sheet{width:100%;max-height:88%;overflow-y:auto;background:var(--bg);border-top:2px solid var(--acc);border-radius:18px 18px 0 0;padding:18px 16px 22px}
 .sheet h2{margin-bottom:12px;font-size:18px}
-.note{font:400 12px 'DM Mono';color:var(--dim);border-left:3px solid var(--teal);padding-left:8px;margin-bottom:12px}
+.note{font:400 12px 'DM Mono';color:var(--dim);border-left:3px solid var(--acc);padding-left:8px;margin-bottom:12px}
 .sec{color:var(--dim);font-size:11px;margin:18px 0 8px}
-.toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--teal);color:#0c211c;border-radius:8px;border:2px solid #0b0d12;padding:6px 14px;font-weight:700;z-index:30;white-space:nowrap}
+.toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--acc);color:#14161c;border-radius:8px;border:2px solid #090b0f;padding:6px 14px;font-weight:700;z-index:30;white-space:nowrap}
 .auth{padding:32px 24px;display:flex;flex-direction:column;justify-content:center;flex:1}
 .auth .logo{font-size:44px;margin-bottom:6px}
 .hero{border:2px dashed var(--line);border-radius:12px;padding:14px;margin:18px 0;color:var(--dim)}
 .big{width:64px;height:64px;font-size:28px;border-radius:14px}
 .club-h{display:flex;gap:14px;align-items:center;margin-bottom:10px}
-.lbr{display:flex;align-items:center;gap:8px;margin-bottom:8px}.lbr b{width:64px;font-size:13px}.lbr small{width:34px;text-align:right;color:var(--dim);font-size:11px}.lbr small:first-child{width:26px;text-align:left}.bar{height:10px;background:#0f1117;border:1px solid var(--line);border-radius:3px;overflow:hidden;flex:1}.bar i{display:block;height:100%}.lbr.me{outline:2px dashed var(--acc);outline-offset:2px;border-radius:4px}
 .lhead{position:sticky;top:0;z-index:3;margin:-14px -16px 12px;padding:10px 16px;background:var(--bg);border-bottom:2px solid var(--line)}
-.pips{display:flex;gap:4px}.pips i{width:10px;height:10px;border-radius:50%;background:var(--line)}.pips i.on{background:var(--acc);box-shadow:0 0 8px var(--acc)}
-.sw{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:6px;border:1px solid #0b0d12}
-.pbar{display:flex;height:14px;background:#0f1117;border:2px solid var(--line);border-radius:4px;position:relative;overflow:hidden}.pbar i{display:block;height:100%}.pbar u{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:6px;border:1px solid #090b0f;vertical-align:middle}
+.pbar{display:flex;height:12px;background:#0d0f14;border:2px solid var(--line);border-radius:4px;position:relative;overflow:hidden}.pbar i{display:block;height:100%}
 .llab{position:absolute;transform:translate(-50%,-100%);background:var(--acc);color:#14161c;font:700 11px 'DM Mono';padding:1px 8px;border-radius:10px;pointer-events:none;white-space:nowrap}
-.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.dr{border:2px solid var(--line);border-radius:8px;padding:6px 2px;text-align:center;display:grid;gap:2px;justify-items:center;font-size:12px}.dr.live{border-color:var(--acc)}.dr small{color:var(--dim)}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.dr{border:2px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 2px;text-align:center;display:grid;gap:2px;justify-items:center;font-size:11px}.dr.live{border-color:var(--acc);background:#1e1c16}.dr small{color:var(--dim)}
 .log{font:400 12px 'DM Mono';color:var(--dim);line-height:1.8}.log b{color:var(--ink);font-weight:500}
-.tb{display:grid;gap:6px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line);font-size:13px}.tb.h{font:500 11px 'DM Mono';color:var(--dim)}.tb.me{background:#f2b84b14;outline:2px dashed var(--acc);outline-offset:-2px}
+.tb{display:grid;gap:6px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line);font-size:13px}.tb.h{font:500 11px 'DM Mono';color:var(--dim)}.tb.me{background:var(--acc-soft);outline:1.5px dashed var(--acc);outline-offset:-2px}
 summary{cursor:pointer;font-weight:600}
-.stat{display:flex;gap:10px;margin:12px 0}.stat div{flex:1;border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font-size:18px}.stat small{color:var(--dim);font-size:11px}
+.stat{display:flex;gap:10px;margin:12px 0}.stat div{flex:1;border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font-size:18px}.stat small{color:var(--dim);font-size:11px}
+.shell{flex:1;display:flex;flex-direction:column;min-height:0;transition:transform .22s cubic-bezier(.22,.61,.36,1)}
+.qbox{border:1.5px solid var(--line);background:var(--panel);border-radius:10px;padding:10px;margin-bottom:10px}
+.optrow{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;margin-bottom:6px}
+.optrow input,.optrow select{margin:0;padding:6px 8px;font-size:12px}
+.pill-chk{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#0d0f14;margin-bottom:6px;cursor:pointer;color:var(--ink);font-size:13px}
+.pill-chk input{width:auto;margin:0}
+.autofill{background:#0d0f14;border:1.5px dashed var(--line);border-radius:8px;padding:9px 10px;margin-bottom:12px;font:400 12px 'DM Mono';color:var(--dim);line-height:1.7}
+.autofill b{color:var(--ink)}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-const P={ravi:['Ravi Teja','22R11A0584','CSE','3rd'],gcet:['GCET Official','','',''],priya:['Priya S','22R11A0521','ECE','3rd'],harsha:['Harsha B','23R11A0412','CSE','2nd'],meghana:['Meghana R','22R11A0633','IT','3rd'],rahul:['Rahul V','21R11A0577','MECH','4th'],karthik:['Karthik P','22R11A0533','CSE','3rd'],vikram:['Vikram S','22R11A0548','ECE','3rd'],zoya:['Zoya A','23R11A0629','IT','2nd'],anil:['Anil K','21R11A0501','CSE','4th'],sameer:['Sameer K','22R11A0571','CSE','3rd'],nisha:['Nisha T','22R11A0612','EEE','3rd'],arjun:['Arjun M','21R11A0562','CSE','4th'],divya:['Divya R','22R11A0599','IT','3rd'],neha:['Neha K','22R11A0517','ECE','3rd'],sneha:['Sneha P','21R11A0588','ECE','4th']};
+const P={ravi:['Ravi Teja','22R11A0584','CSE','3rd','A'],gcet:['GCET Official','','','',''],priya:['Priya S','22R11A0521','ECE','3rd','B'],harsha:['Harsha B','23R11A0412','CSE','2nd','A'],meghana:['Meghana R','22R11A0633','IT','3rd','A'],rahul:['Rahul V','21R11A0577','MECH','4th','A'],karthik:['Karthik P','22R11A0533','CSE','3rd','B'],vikram:['Vikram S','22R11A0548','ECE','3rd','A'],zoya:['Zoya A','23R11A0629','IT','2nd','B'],anil:['Anil K','21R11A0501','CSE','4th','A'],sameer:['Sameer K','22R11A0571','CSE','3rd','A'],nisha:['Nisha T','22R11A0612','EEE','3rd','A'],arjun:['Arjun M','21R11A0562','CSE','4th','A'],divya:['Divya R','22R11A0599','IT','3rd','B'],neha:['Neha K','22R11A0517','ECE','3rd','A'],sneha:['Sneha P','21R11A0588','ECE','4th','A']};
 const nm=id=>P[id]?P[id][0]:id;
-const TC={event:'#f2b84b',announcement:'#efe7d2',challenge:'#f0765a',sports:'#5fc9b3',project:'#a99bf0','lost-found':'#6fb6f2',request:'#f08fb3'};
-const TAGS=['all',...Object.keys(TC)],COL=['#f2b84b','#5fc9b3','#f0765a','#a99bf0','#6fb6f2','#f08fb3'];
+const TAGS=['all','announcement','challenge','sports','project','lost-found','request'];
 const INT=['football','chess','photography','cricket','coding','music','design','gaming','AI ML','robotics'];
-const IC={feed:'<path d="M4 5h16M4 12h16M4 19h10"/>',chats:'<path d="M4 5h16v11H9l-5 4z"/>',clubs:'<path d="M12 3l9 5-9 5-9-5zM5 12v5l7 4 7-4v-5"/>',find:'<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/>',bell:'<path d="M6 17v-6a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',back:'<path d="M15 5l-7 7 7 7"/>',wall:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',dots:'<path d="M5 12h.01M12 12h.01M19 12h.01"/>'};
+const IC={feed:'<path d="M4 5h16M4 12h16M4 19h10"/>',events:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',chats:'<path d="M4 5h16v11H9l-5 4z"/>',clubs:'<path d="M12 3l9 5-9 5-9-5zM5 12v5l7 4 7-4v-5"/>',find:'<circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/>',bell:'<path d="M6 17v-6a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',back:'<path d="M15 5l-7 7 7 7"/>',wall:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',dots:'<path d="M5 12h.01M12 12h.01M19 12h.01"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
 const G={
  g_foot:{n:'Football Sundays',k:15,u:2,m:[['sameer','Ground booked for 7 am','9:12 am'],['ravi','Bring bibs','9:14 am'],['nisha','I am in','9:20 am']]},
@@ -109,173 +117,277 @@ const G={
  g_aiml:{n:'AI ML Project Squad',k:7,m:[['meghana','Starting with a study group on Saturday','Today']]},
  g_gen:{n:'General',c:'photo',k:42,u:1,m:[['priya','Welcome everyone. Photo walk on Saturday.','10:02 am']]},
  g_core:{n:'Core team',c:'photo',core:1,k:3,m:[['priya','Recruitment form goes live tonight.','8:40 pm'],['neha','Posters are ready.','8:52 pm']]},
- g_photo:{n:'Photographers',c:'photo',gate:1,k:12,m:[]},g_video:{n:'Videographers',c:'photo',gate:1,k:8,m:[]},
+ g_photo:{n:'Photographers Recruitment 2026',c:'photo',gate:1,k:12,m:[]},g_video:{n:'Videographers Recruitment 2026',c:'photo',gate:1,k:8,m:[]},g_edit:{n:'Editors Recruitment 2026',c:'photo',gate:1,k:5,m:[]},
  g_pfest:{n:'Fest coverage (event)',c:'photo',k:30,m:[['priya','Shot list is pinned.','Yesterday']]},
  g_chgen:{n:'General',c:'chess',k:28,m:[['arjun','Practice every Wednesday at 4.','Mon']]},
  g_chessev:{n:'Blitz tournament (event)',c:'chess',k:19,m:[['divya','Brackets go up on Friday.','Today']]},
  g_rgen:{n:'General',c:'robo',k:61,m:[]},g_rhw:{n:'Hardware',c:'robo',gate:1,k:22,m:[]},g_rsw:{n:'Software',c:'robo',gate:1,k:25,m:[]},g_rnight:{n:'Hack night (event)',c:'robo',k:40,m:[]},
  dm_karthik:{n:'Karthik P',dm:'karthik',u:1,m:[['karthik','Cricket at 6:30 pm, you in?','5:41 pm']]}
 };
-const S={auth:0,tab:'feed',ct:'dm',tag:'all',open:null,cc:null,club:null,modal:null,q:'',draft:'',email:'ravi@gcet.edu.in',int:['football','chess','photography'],
+const S={auth:0,tab:'feed',prevTab:'feed',ct:'dm',tag:'all',evFilter:'all',open:null,club:null,clubTab:'groups',modal:null,q:'',draft:'',email:'ravi@gcet.edu.in',int:['football','chess','photography'],
  joined:['g_foot','g_gen','g_core','g_pfest','g_chgen','g_chessev','dm_karthik'],mem:['photo','chess'],applied:[],dismissed:false,
  notif:[['Priya S added you to Fest coverage','2h'],['Karthik P sent you a message','3h'],['GCET posted: exam schedule','1d'],['Your application to Chess Club was accepted','2d']],
  posts:[
- {id:1,u:'gcet',off:1,tag:'announcement',t:'1d',title:'Semester exam schedule released',desc:'Theory exams begin 12 January. Hall tickets open on the portal from 5 January.'},
- {id:7,u:'harsha',tag:'request',t:'20m',title:'Need a freelance photographer for a family event tomorrow',desc:'Family function tomorrow, 11 am to 3 pm in Kukatpally. Paid, budget Rs 3000. Your own camera needed. Message me with your portfolio.',cta:'dm'},
- {id:2,u:'priya',club:'Photography Club',tag:'event',t:'1h',title:'Photography Club recruitment',desc:'We are building two teams for the annual fest. Pick your role and apply.',cta:'apply',roles:[['Photographer','g_photo'],['Videographer','g_video']],fee:200},
- {id:8,u:'meghana',tag:'project',t:'2h',title:'Looking for people to build an AI ML project',desc:'Plan: a model that predicts canteen rush. Need 3 people comfortable with Python. All branches welcome, beginners too.',cta:'join',g:'g_aiml'},
- {id:9,u:'rahul',tag:'lost-found',t:'3h',title:'Lost: black wallet near the canteen',desc:'Lost yesterday evening. Has my college ID and a few cards. Please message me if you find it.',cta:'dm'},
- {id:4,u:'karthik',tag:'challenge',t:'4h',title:'6-a-side box cricket, 6:30 pm today',desc:'Team size 6. Ground behind the library. Stakes: loser buys chai.',cta:'dm'},
- {id:10,u:'vikram',tag:'challenge',t:'5h',title:'Cricket: CSE vs ECE, Saturday 4 pm',desc:'11 a side, 10 overs, main ground. Winners get a trophy from the sports committee. Captains, message me.',cta:'dm'},
- {id:11,u:'meghana',tag:'lost-found',t:'6h',title:'Found: Casio calculator in Block B, room 204',desc:'Left on the back bench after the Maths lecture. Tell me the name on the back to claim it.',cta:'dm'},
- {id:12,u:'zoya',tag:'lost-found',t:'8h',title:'Lost: grey AirPods case, library second floor',desc:'Small blue sticker on the lid. Reward for whoever returns it.',cta:'dm'},
- {id:3,u:'ravi',tag:'sports',t:'1d',title:'Sunday football, all branches welcome',desc:'Looking for anyone who plays. Casual matches every Sunday morning.',cta:'join',g:'g_foot'},
- {id:5,u:'arjun',club:'Chess Club',tag:'event',t:'1d',title:'Freshers blitz tournament',desc:'Free entry. 5 minute games, swiss format.',cta:'apply',roles:[['Play','g_chessev']],fee:0},
- {id:6,u:'anil',tag:'project',t:'2d',title:'Need 2 devs for a hackathon',desc:'Building a campus lost and found. React and Node preferred.',cta:'join',g:'g_hack'}],
+ {id:1,u:'gcet',off:1,tag:'announcement',vis:'feed',t:'1d',title:'Semester exam schedule released',desc:'Theory exams begin 12 January. Hall tickets open on the portal from 5 January.'},
+ {id:7,u:'harsha',tag:'request',vis:'feed',t:'20m',title:'Need a freelance photographer for a family event tomorrow',desc:'Family function tomorrow, 11 am to 3 pm in Kukatpally. Paid, budget Rs 3000. Your own camera needed. Message me with your portfolio.',cta:'dm'},
+ {id:2,u:'priya',club:'Photography Club',clubId:'photo',tag:'event',vis:'both',scope:'on-campus',when:'Sat, 14 Dec · 10:00 AM',t:'1h',title:'Photography Club recruitment 2026',desc:'We are building three teams for the annual fest. Pick your preferred role and apply.',cta:'apply',fee:200,upi:'upi://pay?pa=photoclub.gcet@okaxis&pn=Photography%20Club&am=200',
+  form:[{id:'q1',type:'select',label:'Preferred role',multi:true,opts:[{label:'Photographer',g:'g_photo'},{label:'Videographer',g:'g_video'},{label:'Editor',g:'g_edit'}]},{id:'q2',type:'text',label:'Camera / editing gear or portfolio link'}]},
+ {id:8,u:'meghana',tag:'project',vis:'feed',t:'2h',title:'Looking for people to build an AI ML project',desc:'Plan: a model that predicts canteen rush. Need 3 people comfortable with Python. All branches welcome, beginners too.',cta:'join',g:'g_aiml'},
+ {id:9,u:'rahul',tag:'lost-found',vis:'feed',t:'3h',title:'Lost: black wallet near the canteen',desc:'Lost yesterday evening. Has my college ID and a few cards. Please message me if you find it.',cta:'dm'},
+ {id:4,u:'karthik',tag:'challenge',vis:'feed',t:'4h',title:'6-a-side box cricket, 6:30 pm today',desc:'Team size 6. Ground behind the library. Stakes: loser buys chai.',cta:'dm'},
+ {id:13,u:'sameer',tag:'event',vis:'both',scope:'off-campus',when:'Sun, 15 Dec · 9:00 AM',t:'4h',title:'Hyderabad Open Dev Meetup & Mini-Hack',desc:'Student-organized weekend build sprint at T-Hub, Madhapur. Open to all years.',cta:'apply',fee:0,upi:'',
+  form:[{id:'q1',type:'select',label:'Track',multi:false,opts:[{label:'Web / Full-stack',g:''},{label:'AI & Data',g:''},{label:'Design / Product',g:''}]},{id:'q2',type:'text',label:'GitHub or LinkedIn handle'}]},
+ {id:10,u:'vikram',tag:'challenge',vis:'feed',t:'5h',title:'Cricket: CSE vs ECE, Saturday 4 pm',desc:'11 a side, 10 overs, main ground. Winners get a trophy from the sports committee. Captains, message me.',cta:'dm'},
+ {id:11,u:'meghana',tag:'lost-found',vis:'feed',t:'6h',title:'Found: Casio calculator in Block B, room 204',desc:'Left on the back bench after the Maths lecture. Tell me the name on the back to claim it.',cta:'dm'},
+ {id:12,u:'zoya',tag:'lost-found',vis:'feed',t:'8h',title:'Lost: grey AirPods case, library second floor',desc:'Small blue sticker on the lid. Reward for whoever returns it.',cta:'dm'},
+ {id:3,u:'ravi',tag:'sports',vis:'feed',t:'1d',title:'Sunday football, all branches welcome',desc:'Looking for anyone who plays. Casual matches every Sunday morning.',cta:'join',g:'g_foot'},
+ {id:5,u:'arjun',club:'Chess Club',clubId:'chess',tag:'event',vis:'events',scope:'on-campus',when:'Fri, 13 Dec · 4:00 PM',t:'1d',title:'Freshers blitz tournament',desc:'Free entry. 5 minute games, swiss format in Seminar Hall 2.',cta:'apply',fee:0,upi:'',
+  form:[{id:'q1',type:'select',label:'Category',multi:false,opts:[{label:'Blitz Tournament Player',g:'g_chessev'}]},{id:'q2',type:'text',label:'Chess.com / Lichess username (optional)'}]},
+ {id:6,u:'anil',tag:'project',vis:'feed',t:'2d',title:'Need 2 devs for a hackathon',desc:'Building a campus lost and found. React and Node preferred.',cta:'join',g:'g_hack'}],
  clubs:[
- {id:'photo',n:'Photography Club',pres:'priya',mem:42,core:1,d:'Photo walks, fest coverage and a yearly exhibition. Open to every branch.',team:[['priya','President'],['ravi','Treasurer, 2026-27'],['neha','Secretary, 2026-27']],gr:['g_gen','g_core','g_photo','g_video','g_pfest']},
+ {id:'photo',n:'Photography Club',pres:'priya',mem:42,core:1,d:'Photo walks, fest coverage and a yearly exhibition. Open to every branch.',team:[['priya','President'],['ravi','Treasurer, 2026-27'],['neha','Secretary, 2026-27']],gr:['g_gen','g_core','g_photo','g_video','g_edit','g_pfest']},
  {id:'chess',n:'Chess Club',pres:'arjun',mem:28,d:'Weekly practice, blitz nights and inter college tournaments.',team:[['arjun','President'],['divya','Treasurer, 2026-27']],gr:['g_chgen','g_chessev']},
  {id:'robo',n:'Robotics Club',pres:'sneha',mem:61,d:'Build bots, compete at national events, learn hardware and software together.',team:[['sneha','President']],gr:['g_rgen','g_rhw','g_rsw','g_rnight']}]};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const hc=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0),now=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-const av=(id,c)=>`<span class="av ${c||''}" style="background:${COL[hc(id)%6]}">${esc(nm(id)[0])}</span>`;
+const now=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const av=(id,c)=>`<span class="av ${c||''} ${id==='gcet'?'off':''}">${esc(nm(id)[0])}</span>`;
 const CL=id=>S.clubs.find(c=>c.id===id),PS=id=>S.posts.find(p=>String(p.id)===String(id));
 const sub=p=>(p.club||(p.off?'Official college account':P[p.u][2]+', '+P[p.u][3]+' year'))+' · '+p.t;
 function dmOf(id){const k='dm_'+id;if(!G[k])G[k]={n:nm(id),dm:id,m:[]};if(!S.joined.includes(k))S.joined.push(k);return k}
-function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;$('#app').append(e);setTimeout(()=>e.remove(),1700)}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;$('#app').append(e);setTimeout(()=>e.remove(),2100)}
 const ctaBtn=p=>{if(!p.cta)return'';if(p.cta==='join'){const j=S.joined.includes(p.g);return `<button class="btn ${j?'ok':''}" data-a="join" data-id="${p.id}">${j?'Joined':'Join group'}</button>`}
  if(p.cta==='dm')return `<button class="btn" data-a="dm" data-id="${p.id}">Message me</button>`;const a=S.applied.includes(p.id);return `<button class="btn ${a?'ok':''}" data-a="apply" data-id="${p.id}">${a?'Applied':'Apply'}</button>`};
-const card=p=>`<div class="card ${p.off?'pin':''}" style="--c:${TC[p.tag]}"><div data-a="detail" data-id="${p.id}" style="cursor:pointer"><div class="meta">${av(p.u)}<span class="who"><b>${nm(p.u)}</b><small>${esc(sub(p))}</small></span><span class="tag">${p.tag}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.desc||'')}</p></div><div class="stub">${ctaBtn(p)}${p.off?'<button class="btn g" data-a="dismiss">Remove</button>':`<button class="btn g" data-a="share" data-id="${p.id}">Share</button>`}</div></div>`;
-function feed(){const l=S.posts.filter(p=>(S.tag==='all'||p.tag===S.tag)&&!(p.off&&S.dismissed));
- return `<div class="card pin" id="topban" data-a="tab" data-id="wall" style="--c:${wscores()[0].col};cursor:pointer">${bannerInner()}</div><div class="chips">${TAGS.map(t=>`<button class="chip ${S.tag===t?'on':''}" style="--c:${TC[t]||'#f2b84b'}" data-a="tag" data-id="${t}">${t}</button>`).join('')}</div>${l.map(card).join('')||'<p class="note">No posts with this tag yet. Create the first one.</p>'}<div class="fab"><button class="btn" data-a="new-post">+ Create post</button></div>`}
-const row=id=>{const g=G[id],l=g.m.at(-1);return `<button class="item" data-a="open" data-id="${id}">${g.dm?av(g.dm):`<span class="av" style="background:${COL[hc(id)%6]}">${esc(g.n[0])}</span>`}<span class="grow"><b>${esc(g.n)}</b><small>${l?esc(nm(l[0])+': '+l[1]):'No messages yet'}</small></span>${g.u?`<span class="badge">${g.u}</span>`:''}</button>`};
+const card=p=>`<div class="card ${p.off?'pin':''}"><div data-a="detail" data-id="${p.id}" style="cursor:pointer"><div class="meta">${av(p.u)}<span class="who"><b>${nm(p.u)}</b><small>${esc(sub(p))}</small></span><span class="tag ${p.off||p.tag==='event'?'acc':''}">${p.tag}</span></div><h3>${esc(p.title)}</h3>${p.when?`<small style="display:block;color:var(--acc);margin-bottom:4px">${esc(p.when)}${p.scope?' · '+p.scope:''}</small>`:''}<p>${esc(p.desc||'')}</p></div><div class="stub">${ctaBtn(p)}${p.off?'<button class="btn g" data-a="dismiss">Remove</button>':`<button class="btn g" data-a="share" data-id="${p.id}">Share</button>`}</div></div>`;
+function feed(){const l=S.posts.filter(p=>p.vis!=='events'&&p.tag!=='event'&&(S.tag==='all'||p.tag===S.tag)&&!(p.off&&S.dismissed));
+ return `<div class="card pin" id="topban" data-a="tab" data-id="wall" style="cursor:pointer">${bannerInner()}</div><div class="chips">${TAGS.map(t=>`<button class="chip ${S.tag===t?'on':''}" data-a="tag" data-id="${t}">${t}</button>`).join('')}</div>${l.map(card).join('')||'<p class="note">No posts with this tag yet. Create the first one.</p>'}<div class="fab"><button class="btn" data-a="new-post">+ Create post</button></div>`}
+function events(){const all=S.posts.filter(p=>p.tag==='event'||p.vis==='events'||p.vis==='both');
+ const l=all.filter(p=>S.evFilter==='all'||(S.evFilter==='clubs'&&p.club)||(S.evFilter==='students'&&!p.club)||(S.evFilter==='off-campus'&&p.scope==='off-campus'));
+ return `<div class="row sp"><div><h2>Events</h2><small style="color:var(--dim)">On & off campus · clubs & students</small></div><button class="btn" data-a="new-event">+ Host event</button></div>
+ <div class="chips" style="margin-top:12px">${[['all','All'],['clubs','Clubs'],['students','Students'],['off-campus','Off-campus']].map(t=>`<button class="chip ${S.evFilter===t[0]?'on':''}" data-a="evf" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>
+ ${l.map(card).join('')||'<p class="note">No events in this filter yet. Host the first one.</p>'}`}
+const row=id=>{const g=G[id],l=g.m.at(-1);return `<button class="item" data-a="open" data-id="${id}">${g.dm?av(g.dm):`<span class="av">${esc(g.n[0])}</span>`}<span class="grow"><b>${esc(g.n)}</b><small>${l?esc(nm(l[0])+': '+l[1]):'No messages yet'}</small></span>${g.u?`<span class="badge">${g.u}</span>`:''}</button>`};
 function chats(){const j=S.joined;let b='';
  if(S.ct==='dm')b=j.filter(i=>G[i].dm).map(row).join('');
  if(S.ct==='group')b=j.filter(i=>!G[i].dm&&!G[i].c).map(row).join('');
- if(S.ct==='club'){if(S.cc){const c=CL(S.cc);b=`<button class="ic" data-a="ccback" style="margin-bottom:12px">${svg('back')}</button><div class="club-h"><span class="av big" style="background:${COL[hc(c.id)%6]}">${c.n[0]}</span><div><h2>${c.n}</h2><small>${c.gr.filter(i=>!G[i].core||c.core).length} groups</small></div></div>`+c.gr.filter(i=>!G[i].core||c.core).map(id=>j.includes(id)?row(id):`<div class="item" style="cursor:default"><span class="av" style="background:${COL[hc(id)%6]}">${G[id].n[0]}</span><span class="grow"><b>${G[id].n}</b><small>${G[id].k} members</small></span>${G[id].gate?'<span class="tag" style="--c:#8f93a3">via application</span>':`<button class="btn" data-a="join-g" data-id="${id}">Join</button>`}</div>`).join('')}
-  else b=S.clubs.filter(c=>S.mem.includes(c.id)).map(c=>{const n=c.gr.filter(i=>j.includes(i)),u=n.reduce((a,i)=>a+(G[i].u||0),0);return `<button class="item" data-a="ccopen" data-id="${c.id}"><span class="av" style="background:${COL[hc(c.id)%6]}">${c.n[0]}</span><span class="grow"><b>${c.n}</b><small>${n.length} joined groups</small></span>${u?`<span class="badge">${u}</span>`:''}<span>&gt;</span></button>`}).join('')}
- return `<div class="row sp"><h2>Chats</h2><button class="btn" data-a="new-group">New group</button></div><div class="seg">${[['dm','DMs'],['group','Groups'],['club','Clubs']].map(t=>`<button class="${S.ct===t[0]?'on':''}" data-a="ct" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>${b||'<p class="note">Nothing here yet. Join a group or message someone from the feed.</p>'}`}
+ return `<div class="row sp"><div class="row"><button class="ic" data-a="chats-back">${svg('back')}</button><h2>Chats</h2></div><button class="btn" data-a="new-group">New group</button></div><div class="seg">${[['dm','DMs'],['group','Groups']].map(t=>`<button class="${S.ct===t[0]?'on':''}" data-a="ct" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>${b||'<p class="note">Nothing here yet. Join a group or message someone from the feed.</p>'}`}
 function chat(){const g=G[S.open],c=g.c&&CL(g.c);
  return `<div class="chat"><div class="top"><button class="ic" data-a="back">${svg('back')}</button>${g.dm?av(g.dm):''}<div class="grow"><b>${esc(g.n)}</b><br><small>${g.dm?'Real name, same college':(c?c.n+' · ':'')+(g.k||2)+' members'}</small></div><button class="ic" data-a="menu">${svg('dots')}</button></div>
  <div class="msgs" id="msgs">${g.m.map(m=>`<div class="b ${m[0]==='ravi'?'me':''}">${m[0]!=='ravi'&&!g.dm?`<small>${nm(m[0])}</small>`:''}${esc(m[1])}<small class="t">${m[2]||''}</small></div>`).join('')||'<p class="note" style="align-self:center">No messages yet. Say hi.</p>'}${S.typing===S.open?'<div class="b"><small>typing...</small></div>':''}</div>
  <div class="comp"><input id="msg" placeholder="Message" autocomplete="off" value="${esc(S.draft)}"><button class="btn" data-a="send">Send</button></div></div>`}
-function clubs(){if(S.club){const c=CL(S.club),m=S.mem.includes(c.id);
- return `<button class="ic" data-a="back" style="margin-bottom:12px">${svg('back')}</button><div class="club-h"><span class="av big" style="background:${COL[hc(c.id)%6]}">${c.n[0]}</span><div><h2>${c.n}</h2><small>President: ${nm(c.pres)}</small></div></div><p style="color:#bdb8a8">${c.d}</p>
- <div class="stat"><div><b>${c.mem}</b><small>members</small></div><div><b>${c.gr.filter(i=>!G[i].core||c.core).length}</b><small>groups</small></div><div><b>${S.posts.filter(p=>p.club===c.n).length}</b><small>open forms</small></div></div>
- ${m?`<button class="btn w" data-a="ccgo" data-id="${c.id}">Open group chats</button>`:`<button class="btn w" data-a="join-club" data-id="${c.id}">Join club</button>`}
- <div class="sec">Core team</div>${c.team.map(t=>`<div class="item" style="cursor:default">${av(t[0])}<span class="grow"><b>${nm(t[0])}</b></span><span class="tag" style="--c:#f2b84b">${t[1]}</span></div>`).join('')}
- ${S.posts.filter(p=>p.club===c.n).map(p=>`<div class="sec">Open now</div>`+card(p)).join('')}`}
- return `<div class="row sp"><h2>Clubs</h2><button class="btn" data-a="req-club">Start a club</button></div><div style="height:12px"></div>`+S.clubs.map(c=>`<button class="item" data-a="club" data-id="${c.id}"><span class="av" style="background:${COL[hc(c.id)%6]}">${c.n[0]}</span><span class="grow"><b>${c.n}</b><small>${c.mem} members${S.mem.includes(c.id)?' · joined':''}</small></span><span>&gt;</span></button>`).join('')}
+function clubs(){if(S.club){const c=CL(S.club),m=S.mem.includes(c.id),j=S.joined,grs=c.gr.filter(i=>!G[i].core||c.core),subTab=S.clubTab||'groups';
+ const grList=grs.map(id=>j.includes(id)?row(id):`<div class="item" style="cursor:default"><span class="av">${G[id].n[0]}</span><span class="grow"><b>${G[id].n}</b><small>${G[id].k} members</small></span>${G[id].gate?'<span class="tag">via form</span>':`<button class="btn" data-a="join-g" data-id="${id}">Join</button>`}</div>`).join('');
+ const infoPane=`<p style="color:#b6b2a6">${c.d}</p><div class="stat"><div><b>${c.mem}</b><small>members</small></div><div><b>${grs.length}</b><small>groups</small></div><div><b>${S.posts.filter(p=>p.club===c.n).length}</b><small>posts</small></div></div><div class="sec">Core team</div>${c.team.map(t=>`<div class="item" style="cursor:default">${av(t[0])}<span class="grow"><b>${nm(t[0])}</b></span><span class="tag acc">${t[1]}</span></div>`).join('')}${S.posts.filter(p=>p.club===c.n).map(p=>`<div class="sec">Club posts & forms</div>`+card(p)).join('')}`;
+ return `<button class="ic" data-a="back" style="margin-bottom:12px">${svg('back')}</button><div class="club-h"><span class="av big">${c.n[0]}</span><div><h2>${c.n}</h2><small>President: ${nm(c.pres)} · ${c.mem} members</small></div></div>
+ ${c.core?`<div class="row" style="margin-bottom:10px"><button class="btn" style="flex:1" data-a="club-post" data-id="${c.id}">+ Post / Form</button><button class="btn g" style="flex:1" data-a="club-group" data-id="${c.id}">+ Create group</button></div>`:''}
+ ${m?'':`<button class="btn w" data-a="join-club" data-id="${c.id}" style="margin-bottom:10px">Join club</button>`}
+ <div class="seg">${[['groups','Groups & Chats'],['info','Club Info']].map(t=>`<button class="${subTab===t[0]?'on':''}" data-a="club-tab" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>
+ ${subTab==='groups'?grList:infoPane}`}
+ const mine=S.clubs.filter(c=>S.mem.includes(c.id)),other=S.clubs.filter(c=>!S.mem.includes(c.id));
+ const cRow=c=>{const n=c.gr.filter(i=>S.joined.includes(i)),u=n.reduce((a,i)=>a+(G[i].u||0),0);return `<button class="item" data-a="club" data-id="${c.id}"><span class="av">${c.n[0]}</span><span class="grow"><b>${c.n}</b><small>${S.mem.includes(c.id)?n.length+' joined groups · ':''}${c.mem} members</small></span>${u?`<span class="badge">${u}</span>`:''}<span>&gt;</span></button>`};
+ return `<div class="row sp"><h2>Clubs</h2><button class="btn" data-a="req-club">Start a club</button></div>
+ <div class="sec">Your clubs</div>${mine.map(cRow).join('')||'<p class="note">You have not joined any clubs yet.</p>'}
+ ${other.length?`<div class="sec">Explore clubs</div>${other.map(cRow).join('')}`:''}`}
 function find(){const r=Object.entries(P).find(([k,v])=>k!=='gcet'&&v[1].toLowerCase()===S.q.trim().toLowerCase());
- return `<h2>Find people</h2><p class="note" style="margin-top:8px">Search by exact roll number. Try 22R11A0571 or 22R11A0633.</p><input id="q" placeholder="Roll number" value="${esc(S.q)}" autocomplete="off">${r?`<div class="item" data-a="person" data-id="${r[0]}">${av(r[0])}<span class="grow"><b>${r[1][0]}</b><small>${r[1][1]} · ${r[1][2]}, ${r[1][3]} year</small></span><span class="btn">View</span></div>`:S.q?'<p class="note">No student with that roll number in your college.</p>':''}`}
-function me(){return `<div class="club-h">${av('ravi','big')}<div><h2>${P.ravi[0]}</h2><small>${P.ravi[1]} · ${P.ravi[2]}, ${P.ravi[3]} year</small></div></div><span class="chip2">GCET, Hyderabad · verified</span>
+ return `<h2>Find people</h2><p class="note" style="margin-top:8px">Search by exact roll number. Try 22R11A0571 or 22R11A0633.</p><input id="q" placeholder="Roll number" value="${esc(S.q)}" autocomplete="off">${r?`<div class="item" data-a="person" data-id="${r[0]}">${av(r[0])}<span class="grow"><b>${r[1][0]}</b><small>${r[1][1]} · ${r[1][2]}, ${r[1][3]} year, Sec ${r[1][4]}</small></span><span class="btn">View</span></div>`:S.q?'<p class="note">No student with that roll number in your college.</p>':''}`}
+function me(){const myEv=S.posts.filter(p=>p.u==='ravi'&&p.cta==='apply');
+ return `<div class="club-h">${av('ravi','big')}<div><h2>${P.ravi[0]}</h2><small>${P.ravi[1]} · ${P.ravi[2]}, ${P.ravi[3]} year, Sec ${P.ravi[4]}</small></div></div><span class="chip2 acc">GCET, Hyderabad · verified</span>
+ <div class="sec">Host an event or form</div><div class="card"><p style="margin-bottom:10px">Create an individual event or registration form with auto-fetched student details, custom questions, and optional UPI payments.</p><button class="btn w" data-a="new-event">+ Create event / form</button></div>
+ ${myEv.length?`<div class="sec">Your hosted forms</div>${myEv.map(card).join('')}`:''}
  <div class="sec">Interests (tap to edit)</div><div class="row" style="flex-wrap:wrap">${INT.map(i=>`<button class="chip ${S.int.includes(i)?'on':''}" data-a="int" data-id="${i}">${i}</button>`).join('')}</div>
- <div class="sec">Designations</div><div class="item" style="cursor:default"><span class="grow"><b>Photography Club</b></span><span class="tag" style="--c:#f2b84b">Treasurer, 2026-27</span></div>
- <div class="sec">Visibility</div><div class="card" style="--c:#5fc9b3"><p>Roll number: visible to your college.<br>Mobile 98XXXXXX21 and email: private. Shared only with a club you apply to.</p></div>
+ <div class="sec">Designations</div><div class="item" style="cursor:default"><span class="grow"><b>Photography Club</b></span><span class="tag acc">Treasurer, 2026-27</span></div>
+ <div class="sec">Visibility</div><div class="card"><p>Roll number: visible to your college.<br>Mobile 98XXXXXX21 and email: private. Auto-filled only when you submit a form.</p></div>
  <button class="btn g w" data-a="logout">Sign out</button>`}
 function auth(){const a=S.auth;
  const f=[`<label>College email</label><input id="em" value="${esc(S.email)}"><button class="btn w" data-a="a1">Send code</button>`,
  `<label>Code sent to ${esc(S.email)}</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="Any 6 digits"><button class="btn w" data-a="a2">Verify</button>`,
  `<label>Name</label><input value="Ravi Teja"><label>Roll number (public in your college)</label><input value="22R11A0584"><label>Mobile (private)</label><input value="98XXXXXX21"><label>Interests</label><div class="row" style="flex-wrap:wrap;margin-bottom:14px">${INT.map(i=>`<button class="chip ${S.int.includes(i)?'on':''}" data-a="aint" data-id="${i}">${i}</button>`).join('')}</div><button class="btn w" data-a="a3">Enter campus</button>`][a];
  return `<div class="auth"><div class="logo">campus<i>_</i></div><b>Your college. Only your college.</b>${a===0?'<div class="hero">Sign in with your college email. Everyone here is a real student, so you only see what is happening around you.</div>':'<div style="height:18px"></div>'}${f}${a===0?'<button class="btn g w" data-a="a3" style="margin-top:10px">Skip, use demo account</button>':''}</div>`}
+function openBuilder(opts){
+ const cid=opts.clubId||null,isEvent=!!opts.isEvent;
+ S.modal={t:'builder',clubId:cid,title:opts.title||'',desc:'',tag:isEvent?'event':'announcement',vis:isEvent?'events':'feed',scope:'on-campus',when:'',cta:isEvent?'form':'join',fee:0,upi:'',
+  qs:[{id:1,type:'select',label:cid?'Preferred role':'Choice',multi:false,opts:[{label:cid?'Photographer':'Option 1',g:''},{label:cid?'Videographer':'Option 2',g:''}]}]};
+}
+function builderHtml(m){
+ const cl=m.clubId?CL(m.clubId):null,cGroups=cl?cl.gr.map(id=>({id,n:G[id].n})):[];
+ const qsHtml=m.qs.map((q,qi)=>`<div class="qbox">
+  <div class="row sp" style="margin-bottom:6px"><small>Question ${qi+1}</small><div class="row" style="gap:4px">
+   <select data-qb="type" data-qi="${qi}" style="width:auto;margin:0;padding:4px 8px;font-size:12px"><option value="text" ${q.type==='text'?'selected':''}>Text answer</option><option value="select" ${q.type==='select'?'selected':''}>Dropdown box</option></select>
+   ${m.qs.length>1?`<button class="btn g" style="padding:3px 8px;font-size:11px" data-a="q-del" data-qi="${qi}">x</button>`:''}
+  </div></div>
+  <input data-qb="label" data-qi="${qi}" placeholder="Question prompt (e.g. Preferred role)" value="${esc(q.label)}" style="margin-bottom:8px">
+  ${q.type==='select'?`<label class="pill-chk" style="margin-bottom:8px"><input type="checkbox" data-qb="multi" data-qi="${qi}" ${q.multi?'checked':''}>Allow multi-select</label>
+   ${q.opts.map((o,oi)=>`<div class="optrow" style="grid-template-columns:${cl?'1fr 1fr auto':'1fr auto'}">
+    <input data-qb="opt" data-qi="${qi}" data-oi="${oi}" placeholder="Option label" value="${esc(o.label)}">
+    ${cl?`<select data-qb="optg" data-qi="${qi}" data-oi="${oi}"><option value="">No group link</option>${cGroups.map(g=>`<option value="${g.id}" ${o.g===g.id?'selected':''}>Link: ${esc(g.n)}</option>`).join('')}</select>`:''}
+    ${q.opts.length>1?`<button class="btn g" style="padding:4px 8px" data-a="opt-del" data-qi="${qi}" data-oi="${oi}">-</button>`:'<span></span>'}
+   </div>`).join('')}
+   <button class="btn g" style="padding:4px 10px;font-size:12px" data-a="opt-add" data-qi="${qi}">+ Add option</button>`:'<small style="color:var(--dim)">Applicant enters a short text response.</small>'}
+ </div>`).join('');
+ return `<h2>${cl?'Post as '+cl.n:'Host event / Create post'}</h2>
+ <label>Title</label><input id="b-title" placeholder="e.g. Photography Club recruitment" value="${esc(m.title)}">
+ <label>Description</label><textarea id="b-desc" rows="2" placeholder="Details, rules, venue...">${esc(m.desc)}</textarea>
+ <div class="row"><div style="flex:1"><label>Category</label><select id="b-tag"><option value="event" ${m.tag==='event'?'selected':''}>event</option>${TAGS.slice(1).map(t=>`<option value="${t}" ${m.tag===t?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div style="flex:1"><label>Show in</label><select id="b-vis"><option value="feed" ${m.vis==='feed'?'selected':''}>College feed</option><option value="events" ${m.vis==='events'?'selected':''}>Events feed</option><option value="both" ${m.vis==='both'?'selected':''}>Both feeds</option></select></div></div>
+ ${m.tag==='event'||m.vis!=='feed'?`<div class="row"><div style="flex:1"><label>Location scope</label><select id="b-scope"><option value="on-campus" ${m.scope==='on-campus'?'selected':''}>On campus</option><option value="off-campus" ${m.scope==='off-campus'?'selected':''}>Off campus</option></select></div><div style="flex:1"><label>Date & time</label><input id="b-when" placeholder="Sat, 20 Dec · 4 PM" value="${esc(m.when)}"></div></div>`:''}
+ <label>Action button</label><select id="b-cta"><option value="form" ${m.cta==='form'?'selected':''}>Create Form (Apply button)</option><option value="join" ${m.cta==='join'?'selected':''}>Join group</option><option value="dm" ${m.cta==='dm'?'selected':''}>Message me</option></select>
+ ${m.cta==='form'?`<div class="sec" style="margin-top:8px">Auto-fetched from applicant profile</div>
+  <div class="autofill">Name · Roll number · Year · Section · Mobile · Email</div>
+  <div class="row sp" style="margin-bottom:8px"><span class="sec" style="margin:0">Custom questions</span><button class="btn g" style="padding:4px 10px;font-size:12px" data-a="q-add">+ Add question</button></div>
+  ${qsHtml}
+  <div class="sec">Payment setup (optional)</div>
+  <div class="row"><div style="width:110px"><label>Amount (Rs)</label><input id="b-fee" type="number" min="0" value="${m.fee}"></div><div style="flex:1"><label>Receiver UPI URL</label><input id="b-upi" placeholder="upi://pay?pa=name@upi&pn=Club" value="${esc(m.upi)}"></div></div>`:''}
+ <div class="row" style="margin-top:6px"><button class="btn" data-a="save-builder">Publish</button><button class="btn g" data-a="close">Cancel</button></div>`;
+}
 function modal(){const m=S.modal;if(!m)return'';let b='';const X='<button class="btn g" data-a="close">Cancel</button>';
- if(m.t==='post'){const core=S.clubs.some(c=>c.core);b=`<h2>Create post</h2><label>Title</label><input id="f-t"><label>Description</label><textarea id="f-d" rows="3"></textarea><label>Tag</label><select id="f-g">${TAGS.slice(1).map(t=>`<option>${t}</option>`).join('')}</select><label>Button</label><select id="f-c" data-a="cta-ch"><option value="join">Join group</option><option value="dm">Message me</option>${core?'<option value="apply">Apply (core team, Photography Club)</option>':''}</select>${m.apply?'<label>Roles, separated by commas (each creates a group)</label><input id="f-roles" value="Editors, Designers"><label>Payment in Rs (0 for free)</label><input id="f-fee" type="number" value="0">':''}<div class="row"><button class="btn" data-a="save-post">Post</button>${X}</div>`}
- if(m.t==='apply'){const p=PS(m.id);b=`<h2>${esc(p.title)}</h2><p class="note">Your mobile and email are shared with ${p.club} for this application only.</p><label>${p.roles.length>1?'Role':'Entry'}</label><select id="f-r">${p.roles.map(r=>`<option>${r[0]}</option>`).join('')}</select><label>Anything we should know?</label><textarea rows="2"></textarea>${p.fee?`<div class="card" style="--c:#f2b84b"><div class="row sp"><span>You pay</span><b>Rs ${p.fee}</b></div><small style="color:var(--dim)">Includes 5% app fee (Rs ${p.fee*.05}). Paid to the college account.</small></div>`:''}<div class="row"><button class="btn" data-a="${p.fee?'to-pay':'submit-apply'}">${p.fee?'Continue to pay':'Apply'}</button>${X}</div>`}
- if(m.t==='pay')b=`<h2>Pay Rs ${PS(m.id).fee}</h2><p class="note">Demo only. No money moves.</p>${['Google Pay','PhonePe','Other UPI app'].map((x,i)=>`<button class="item" data-a="pm" data-id="${i}" style="${m.pm==i?'border-color:var(--acc)':''}"><span class="grow">${x}</span>${m.pm==i?'<span class="tag" style="--c:#f2b84b">selected</span>':''}</button>`).join('')}<div class="row"><button class="btn" data-a="pay">${m.busy?'Processing...':'Pay now'}</button>${X}</div>`;
- if(m.t==='detail'){const p=PS(m.id);b=`<div class="meta" style="--c:${TC[p.tag]}">${av(p.u)}<span class="who"><b>${nm(p.u)}</b><small>${esc(sub(p))}</small></span><span class="tag">${p.tag}</span></div><h2 style="margin:12px 0 6px">${esc(p.title)}</h2><p style="color:#bdb8a8;margin-bottom:14px">${esc(p.desc||'')}</p><div class="row sp">${ctaBtn(p)}<button class="btn g" data-a="report">Report post</button></div>`}
- if(m.t==='person'){const k=m.id,v=P[k];b=`<div class="club-h">${av(k,'big')}<div><h2>${v[0]}</h2><small>${v[1]}</small></div></div><p style="color:#bdb8a8;margin-bottom:14px">${v[2]}, ${v[3]} year. Mobile and email are private.</p><div class="row"><button class="btn" data-a="msg-p" data-id="${k}">Message</button><button class="btn g" data-a="report">Report</button>${X}</div>`}
+ if(m.t==='builder')b=builderHtml(m);
+ if(m.t==='apply'){const p=PS(m.id),qs=p.form||[];
+  b=`<h2>${esc(p.title)}</h2>
+  <div class="sec" style="margin-top:0">Auto-fetched details</div>
+  <div class="autofill"><b>${P.ravi[0]}</b> · ${P.ravi[1]}<br>${P.ravi[2]}, ${P.ravi[3]} year, Section ${P.ravi[4]}<br>Mobile: 98XXXXXX21 · ${esc(S.email)}</div>
+  ${qs.map((q,qi)=>q.type==='text'?`<label>${esc(q.label)}</label><input data-ans="${qi}" placeholder="Your answer">`:`<label>${esc(q.label)}${q.multi?' (select one or more)':''}</label>${q.multi?q.opts.map((o,oi)=>`<label class="pill-chk"><input type="checkbox" data-ans="${qi}" value="${oi}">${esc(o.label)}</label>`).join(''):`<select data-ans="${qi}">${q.opts.map((o,oi)=>`<option value="${oi}">${esc(o.label)}</option>`).join('')}</select>`}`).join('')}
+  ${p.fee?`<div class="card pin"><div class="row sp"><span>Registration fee</span><b>Rs ${p.fee}</b></div>${p.upi?`<small style="display:block;color:var(--dim);word-break:break-all;margin-top:4px">UPI: ${esc(p.upi)}</small>`:''}</div>`:''}
+  <div class="row"><button class="btn" data-a="${p.fee?'to-pay':'submit-apply'}">${p.fee?'Continue to pay':'Submit application'}</button>${X}</div>`}
+ if(m.t==='pay'){const p=PS(m.id);b=`<h2>Pay Rs ${p.fee}</h2><p class="note">${p.upi?'Receiver: '+esc(p.upi):'Demo UPI checkout. No money moves.'}</p>${['Google Pay','PhonePe','Other UPI app'].map((x,i)=>`<button class="item" data-a="pm" data-id="${i}" style="${m.pm==i?'border-color:var(--acc)':''}"><span class="grow">${x}</span>${m.pm==i?'<span class="tag acc">selected</span>':''}</button>`).join('')}<div class="row"><button class="btn" data-a="pay">${m.busy?'Processing...':'Pay & submit'}</button>${X}</div>`}
+ if(m.t==='detail'){const p=PS(m.id);b=`<div class="meta">${av(p.u)}<span class="who"><b>${nm(p.u)}</b><small>${esc(sub(p))}</small></span><span class="tag ${p.tag==='event'?'acc':''}">${p.tag}</span></div><h2 style="margin:12px 0 6px">${esc(p.title)}</h2>${p.when?`<small style="display:block;color:var(--acc);margin-bottom:8px">${esc(p.when)}${p.scope?' · '+p.scope:''}</small>`:''}<p style="color:#b6b2a6;margin-bottom:14px">${esc(p.desc||'')}</p><div class="row sp">${ctaBtn(p)}<button class="btn g" data-a="report">Report post</button></div>`}
+ if(m.t==='person'){const k=m.id,v=P[k];b=`<div class="club-h">${av(k,'big')}<div><h2>${v[0]}</h2><small>${v[1]}</small></div></div><p style="color:#b6b2a6;margin-bottom:14px">${v[2]}, ${v[3]} year, Sec ${v[4]}. Mobile and email are private.</p><div class="row"><button class="btn" data-a="msg-p" data-id="${k}">Message</button><button class="btn g" data-a="report">Report</button>${X}</div>`}
  if(m.t==='notif')b=`<h2>Notifications</h2>${S.notif.map(n=>`<div class="item" style="cursor:default"><span class="grow">${n[0]}</span><small style="flex:none">${n[1]}</small></div>`).join('')}`;
  if(m.t==='menu'){const g=G[S.open],c=g.c&&CL(g.c);b=`<h2>${esc(g.n)}</h2>${c&&c.core?'<button class="btn w" data-a="dl" style="margin-bottom:10px">Download group info</button>':''}${g.dm?'<button class="btn g w" data-a="block" style="margin-bottom:10px">Block</button>':''}<button class="btn g w" data-a="report" style="margin-bottom:10px">Report</button>${g.dm?'':'<button class="btn g w" data-a="leave" style="margin-bottom:10px">Leave group</button>'}${X}`}
- if(m.t==='group')b=`<h2>New group</h2><label>Group name</label><input id="f-n">${['sameer','nisha','karthik','zoya'].map(k=>`<label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-bottom:8px"><input type="checkbox" style="width:auto;margin:0" checked>${nm(k)} · ${P[k][1]}</label>`).join('')}<div class="row" style="margin-top:8px"><button class="btn" data-a="save-group">Create</button>${X}</div>`;
+ if(m.t==='group')b=`<h2>${m.clubId?'New club group ('+CL(m.clubId).n+')':'New group'}</h2><label>Group name</label><input id="f-n" placeholder="${m.clubId?'e.g. Editors Recruitment 2026':'e.g. Hackathon Squad'}">${m.clubId?`<label class="pill-chk" style="margin-bottom:12px"><input type="checkbox" id="f-gate" checked>Invite / form-linked only (via form)</label>`:['sameer','nisha','karthik','zoya'].map(k=>`<label style="display:flex;gap:8px;align-items:center;color:var(--ink);margin-bottom:8px"><input type="checkbox" style="width:auto;margin:0" checked>${nm(k)} · ${P[k][1]}</label>`).join('')}<div class="row" style="margin-top:8px"><button class="btn" data-a="save-group">Create</button>${X}</div>`;
  if(m.t==='club')b=`<h2>Start a club</h2><label>Name</label><input id="f-n"><label>Purpose</label><textarea rows="2"></textarea><p class="note">The college account reviews every request. You become President on approval.</p><div class="row"><button class="btn" data-a="save-club">Send request</button>${X}</div>`;
- if(m.t==='lday'){const r=L.snap.rows;b=`<h2 style="color:${LS[r[0].i][1]}">${LS[r[0].i][0]} wins Day ${L.snap.day}</h2><p class="note">+1 Day Won. Daily counters reset for Day ${L.day}.</p>${r.slice(0,5).map((x,k)=>`<div class="item" style="cursor:default"><small>#${k+1}</small><span class="grow">${dot(x.i)}<b>${LS[x.i][0]}</b></span><small style="flex:none">${x.sh} shapes, ${x.tl} tiles</small></div>`).join('')}<button class="btn" data-a="close">Continue</button>`}
- if(m.t==='lweek'){const r=weeklyRank(),p=r.indexOf(LME),row=(i,t,c)=>`<div class="item" style="cursor:default"><span class="grow">${dot(i)}<b>${LS[i][0]}</b></span><span class="tag" style="--c:${c}">${t}</span></div>`;
-  b=`<h2>Sunday League Finale</h2><div class="sec" style="margin-top:0">Promoted</div>${r.slice(0,3).map(i=>row(i,'Up a tier','#5fc9b3')).join('')}<div class="sec">Relegated</div>${r.slice(7).map(i=>row(i,'Down a tier','#f0765a')).join('')}<p class="note" style="margin-top:12px">${LS[LME][0]} finished #${p+1}: ${p<3?'promoted to '+TIERS[Math.min(4,L.tier+1)]:p>=7?'relegated to '+TIERS[Math.max(0,L.tier-1)]:'stays in '+TIERS[L.tier]}.</p><div class="row"><button class="btn" data-a="lnew">Start new week</button><button class="btn g" data-a="close">Close</button></div>`}
+ if(m.t==='lday'){const r=LG.snap.rows;b=`<h2>${dotc(r[0].col)}${r[0].n} wins Day ${LG.snap.day}</h2><p class="note">+1 Day Won. Tiles and shapes reset for Day ${LG.day}.</p>${r.slice(0,5).map((x,k)=>`<div class="item" style="cursor:default"><small>#${k+1}</small><span class="grow">${dotc(x.col)}<b>${x.n}</b></span><small style="flex:none">${x.sh} shapes, ${x.tl} tiles</small></div>`).join('')}<button class="btn" data-a="close">Continue</button>`}
+ if(m.t==='lweek'){const mv=LG.moves||(LG.moves=shuffle()),R=mv.R[LG.tier],up=LG.tier>0?flow(LG.tier-1):0,dn=tc(LG.tier+1)?flow(LG.tier):0,nt=mv.map.get(MYSEC),nm2=SY[3].filter(s=>mv.map.get(s)===nt),P2=prm(nm2),row=(s,t,a)=>`<div class="item" style="cursor:default"><span class="grow">${dotc(s.col||'#8a8e9c')}<b>${s.name}</b></span><span class="tag ${a?'acc':''}">${t}</span></div>`;
+  b=`<h2>Week ${LG.wk} finale</h2><p class="note">${R[0].name} wins the week with the most days.</p>${up?`<div class="sec" style="margin-top:0">Promoted from ${TN[LG.tier]}</div>${R.slice(0,up).map(s=>row(s,'Up',1)).join('')}`:''}${dn?`<div class="sec">Relegated from ${TN[LG.tier]}</div>${R.slice(-dn).map(s=>row(s,'Down',0)).join('')}`:''}
+  <div class="card pin" style="margin-top:14px"><b>${MYSEC.name} next week: ${TN[nt]}</b><p style="margin-top:6px">League of ${P2.N} sections (was ${LG.P.N}). Your tiles per day: ${LG.P.w(MYSEC)} to ${P2.w(MYSEC)}. Shape size: about ${LG.P.T} to ${P2.T} tiles. Recalculated from the new section sizes.</p></div><div class="row"><button class="btn" data-a="lnew">Start new week</button><button class="btn g" data-a="close">Close</button></div>`}
+ if(m.t==='lmonth'||m.t==='lyear'){const r=m.t==='lmonth'?LG.snapM:LG.snapY;b=`<h2>${dotc(r[0].col)}${r[0].n} wins the ${m.t==='lmonth'?'month':'year'}</h2><p class="note">${m.t==='lmonth'?'Most weeks won.':'Most months won. Champions get a badge on every profile.'}</p>${r.slice(0,5).map((x,k)=>`<div class="item" style="cursor:default"><small>#${k+1}</small><span class="grow">${dotc(x.col)}<b>${x.n}</b></span><small style="flex:none">${x.v} won, ${x.s} shapes</small></div>`).join('')}<button class="btn" data-a="close">Continue</button>`}
  return `<div class="ov" data-a="ov"><div class="sheet">${b}</div></div>`}
-/* ---- Campus Pixel League: 10 sections, 24x24 canvas, 10 drops a day ---- */
-const LN=24,LME=0,LS=[['CSE A','#f2b84b'],['CSE B','#f0765a'],['CSE C','#e04f8a'],['ECE A','#5fc9b3'],['ECE B','#8ed16f'],['IT A','#a99bf0'],['IT B','#6fb6f2'],['EEE A','#4f7be8'],['MECH A','#c98b5a'],['CIVIL A','#efe7d2']];
-const TIERS=['Bronze','Silver','Gold','Diamond','Titan'],lR=n=>Math.floor(Math.random()*n);
-const rect=(x,y,w,h)=>{const a=[];for(let i=0;i<w;i++)for(let j=0;j<h;j++)a.push([x+i,y+j]);return a};
-const SHAPES=[['Plus Cross',[[0,0],...[1,2,3].flatMap(k=>[[k,0],[-k,0],[0,k],[0,-k]])]],['Fortress Block',rect(0,0,4,4).filter(p=>p[0]%3===0||p[1]%3===0)],['Twin Towers',[...rect(0,0,2,3),...rect(4,0,2,3)]],
- ['Diamond Core',rect(-2,-2,5,5).filter(p=>Math.abs(p[0])+Math.abs(p[1])<=2)],['L-Bunker',[...rect(0,0,2,5),...rect(2,3,2,2)]],['Staircase',[0,1,2,3,4].flatMap(y=>rect(0,y,y+1,1))]];
-const L={day:3,iv:4,tLeft:1620,tier:2,over:false,wal:{day:3,night:3},st:LS.map(()=>({shapesToday:0,tilesToday:0,daysWon:0,weeklyShapes:0,weeklyTiles:0})),strip:Array(10).fill(null),log:[],mvp:{'Ravi Teja':14,'Sameer K':22,'Karthik P':17,'Arjun M':9,'Anil K':12,'Harsha B':6},
- own:new Int8Array(LN*LN).fill(-1),by:new Array(LN*LN).fill(''),lock:null,seq:0,reach:Array(10).fill(0),flash:null,shape:null,lastShape:-1,snap:null};
-const shiftOf=()=>L.iv<=5?'day':'night',thr=()=>Math.floor(L.shape.cells.length/2)+1,mmss=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
-const dot=i=>`<span class="sw" style="background:${LS[i][1]}"></span>`;
-function counts(){const c=Array(10).fill(0);L.shape.cells.forEach(i=>{if(L.own[i]>=0)c[L.own[i]]++});return c}
-const lg=t=>{L.log.unshift(t);L.log=L.log.slice(0,30)};
-const dailyRank=()=>LS.map((_,i)=>i).sort((a,b)=>L.st[b].shapesToday-L.st[a].shapesToday||L.st[b].tilesToday-L.st[a].tilesToday);
-const weeklyRank=()=>LS.map((_,i)=>i).sort((a,b)=>L.st[b].daysWon-L.st[a].daysWon||L.st[b].weeklyShapes-L.st[a].weeklyShapes||L.st[b].weeklyTiles-L.st[a].weeklyTiles);
-const wscores=()=>dailyRank().map(i=>({i,n:LS[i][0],col:LS[i][1]}));
-function lspawn(){let k;do{k=lR(SHAPES.length)}while(k===L.lastShape);L.lastShape=k;const [n,pts]=SHAPES[k],mx=Math.min(...pts.map(p=>p[0])),my=Math.min(...pts.map(p=>p[1])),q=pts.map(p=>[p[0]-mx,p[1]-my]),w=Math.max(...q.map(p=>p[0]))+1,h=Math.max(...q.map(p=>p[1]))+1,ox=1+lR(LN-w-1),oy=2+lR(LN-h-2),cells=q.map(p=>(oy+p[1])*LN+ox+p[0]);
- L.shape={n,cells,set:new Set(cells),box:{x:ox,y:oy,w,h}};L.own.fill(-1);L.by.fill('');L.lock=null;L.seq=0;L.reach.fill(0)}
-function lpaint(i,sec,who){const o=L.own[i];if(o===sec)return false;L.own[i]=sec;L.by[i]=who;L.reach[sec]=++L.seq;lg(`<b>${esc(who)}</b> ${o>=0?'took a tile from '+LS[o][0]:'captured a tile'} for ${LS[sec][0]}`);
- const c=counts()[sec];if(!L.lock&&c>=thr()){L.lock={sec};lg(`<b>${LS[sec][0]}</b> locked the shape win at ${c}/${thr()}. Open for remaining tiles.`)}return true}
-const mates=['Sameer K','Karthik P','Arjun M','Anil K','Harsha B'];
-function lbot(sec,force){if(!force&&!L.lock&&counts()[sec]>=thr()-2&&Math.random()>.15)return false;const cand=L.shape.cells.filter(i=>L.own[i]!==sec);if(!cand.length)return false;return lpaint(cand[lR(cand.length)],sec,sec===0?mates[lR(5)]:LS[sec][0]+' student')}
-function lseed(){for(let i=0;i<3;i++){const w=lR(10);L.strip[i]=w;L.st[w].shapesToday++;L.st[w].weeklyShapes++;L.st.forEach(x=>{const t=lR(6);x.tilesToday+=t;x.weeklyTiles+=t})}
- L.st.forEach(x=>{x.weeklyShapes+=lR(10);x.weeklyTiles+=60+lR(80)});L.st[lR(10)].daysWon++;L.st[lR(10)].daysWon++;lspawn();for(let k=0;k<5;k++)lbot(1+lR(9),1);lbot(0,1);lg('Drop #4 is live. Paint inside the glowing shape.')}
-function resolve(){if(L.flash||L.over)return;const c=counts();let best=-1,bc=0;c.forEach((v,i)=>{if(v>bc||(v===bc&&bc>0&&L.reach[i]<L.reach[best])){best=i;bc=v}});const w=L.lock?L.lock.sec:bc>0?best:null;
- c.forEach((v,i)=>{L.st[i].tilesToday+=v;L.st[i].weeklyTiles+=v});if(w!==null){L.st[w].shapesToday++;L.st[w].weeklyShapes++}
- L.shape.cells.forEach(i=>{if(L.own[i]===LME&&L.by[i])L.mvp[L.by[i]]=(L.mvp[L.by[i]]||0)+1});
- L.strip[L.iv-1]=w===null?-1:w;lg(w===null?`Drop #${L.iv} ended with no tiles.`:`Drop #${L.iv} tally: <b>${LS[w][0]}</b> wins the shape. All tiles banked.`);
- L.flash={cells:[...L.shape.cells],col:w===null?'#ffffff':LS[w][1],t:Date.now()};lrefresh();
- setTimeout(()=>{L.flash=null;if(L.iv>=10){endDay()}else{L.iv++;L.tLeft=2700;if(L.iv===6)L.wal.night=3;lspawn();lg(`Drop #${L.iv} is live: ${L.shape.n}.`)}render()},900)}
-function endDay(){const r=dailyRank();L.snap={day:L.day,rows:r.map(i=>({i,sh:L.st[i].shapesToday,tl:L.st[i].tilesToday}))};L.st[r[0]].daysWon++;
- L.st.forEach(x=>{x.shapesToday=0;x.tilesToday=0});L.strip=Array(10).fill(null);L.iv=1;L.tLeft=2700;L.wal={day:3,night:3};lspawn();
- if(L.day>=7){L.over=true;S.modal={t:'lweek'}}else{L.day++;S.modal={t:'lday'}}}
-function newWeek(){const p=weeklyRank().indexOf(LME);if(p<3)L.tier=Math.min(4,L.tier+1);else if(p>=7)L.tier=Math.max(0,L.tier-1);
- L.st.forEach(x=>{x.shapesToday=x.tilesToday=x.daysWon=x.weeklyShapes=x.weeklyTiles=0});Object.keys(L.mvp).forEach(k=>L.mvp[k]=0);L.strip=Array(10).fill(null);L.day=1;L.iv=1;L.tLeft=2700;L.wal={day:3,night:3};L.over=false;L.log=[];lspawn();lg('New week. Everyone starts at zero.')}
-function ldraw(){const c=$('#lcv');if(!c)return;const x=c.getContext('2d'),u=c.width/LN,t=Date.now();x.fillStyle='#0f1117';x.fillRect(0,0,c.width,c.height);
- x.strokeStyle='#ffffff0f';x.lineWidth=1;x.beginPath();for(let i=0;i<=LN;i++){x.moveTo(i*u+.5,0);x.lineTo(i*u+.5,c.height);x.moveTo(0,i*u+.5);x.lineTo(c.width,i*u+.5)}x.stroke();
- L.shape.cells.forEach(i=>{const cx=i%LN*u,cy=Math.floor(i/LN)*u;x.fillStyle=L.own[i]>=0?LS[L.own[i]][1]:'#ffffff14';x.fillRect(cx+1,cy+1,u-1,u-1)});
- if(L.flash){x.globalAlpha=.4+.4*Math.sin((t-L.flash.t)/50);x.fillStyle=L.flash.col;L.flash.cells.forEach(i=>x.fillRect(i%LN*u,Math.floor(i/LN)*u,u,u));x.globalAlpha=1}
- x.strokeStyle=`rgba(242,184,75,${.65+.35*Math.sin(t/260)})`;x.lineWidth=3;x.beginPath();
- L.shape.cells.forEach(i=>{const px=i%LN*u,py=Math.floor(i/LN)*u,X=i%LN,Y=Math.floor(i/LN),h=(a,b)=>L.shape.set.has(b*LN+a);
-  if(!h(X-1,Y)){x.moveTo(px,py);x.lineTo(px,py+u)}if(!h(X+1,Y)){x.moveTo(px+u,py);x.lineTo(px+u,py+u)}if(!h(X,Y-1)){x.moveTo(px,py);x.lineTo(px+u,py)}if(!h(X,Y+1)){x.moveTo(px,py+u);x.lineTo(px+u,py+u)}});x.stroke()}
-function headHtml(){const w=L.wal[shiftOf()];return `<div class="row sp"><span class="chip2" style="color:#f2b84b">${TIERS[L.tier]} League, Div 2</span><small style="color:var(--dim)">Day ${L.day} / 7</small><span class="chip2" style="color:var(--acc)">Drop #${L.iv}/10 ${L.over?'over':mmss(L.tLeft)}</span></div>
- <div class="row sp" style="margin-top:8px"><span>${dot(LME)}<b>${LS[LME][0]}</b> <small style="color:var(--dim)">Ravi Teja</small></span><span class="row" style="gap:6px"><small style="color:var(--dim)">${shiftOf()==='day'?'Day':'Night'} tiles ${w} / 3</small><span class="pips">${[0,1,2].map(i=>`<i class="${i<w?'on':''}"></i>`).join('')}</span></span></div>`}
-function dropHtml(){if(L.over)return `<b>The week is over.</b><p style="margin:6px 0 10px;color:var(--dim)">Open the finale to see promotions.</p><button class="btn" data-a="ld-week">Open finale</button>`;
- const c=counts(),th=thr(),n=L.shape.cells.length,best=Math.max(...c),chips=c.map((v,i)=>({v,i})).filter(x=>x.v).sort((a,b)=>b.v-a.v).map(x=>`<span class="chip2" style="color:${LS[x.i][1]}">${LS[x.i][0]} ${x.v} (${Math.round(x.v/n*100)}%)</span>`).join('');
- return `<div class="row sp"><b>Drop #${L.iv} of 10, ${L.shape.n}</b><small style="color:var(--dim)">${n} tiles</small></div><small style="display:block;color:var(--dim);margin:4px 0 8px">${L.lock?`${LS[L.lock.sec][0]} locked the shape win. Open for remaining tiles!`:`Shape win lock at ${best} / ${th} (>50%)`}</small>
- <div class="pbar">${c.map((v,i)=>v?`<i style="width:${v/n*100}%;background:${LS[i][1]}"></i>`:'').join('')}<u></u></div><div class="row" style="flex-wrap:wrap;margin-top:8px">${chips||'<small style="color:var(--dim)">No tiles claimed yet</small>'}</div>`}
-const stripHtml=()=>L.strip.map((w,i)=>{const n=i+1;return `<div class="dr ${n===L.iv&&!L.over?'live':''}"><small>#${n}</small>${n===L.iv&&!L.over?'<b style="color:var(--acc)">LIVE</b>':w===null?'<small>next</small>':w<0?'<small>none</small>':`<span class="tag" style="--c:${LS[w][1]}">${LS[w][0]}</span>`}</div>`}).join('');
+/* ---- STUD League: year wise leagues, 5 random shape drops a day, first come first served ---- */
+const LN=26,TN=['Titan','Diamond','Gold','Silver','Bronze'],YR=['1st','2nd','3rd','4th'],lR=n=>Math.floor(Math.random()*n),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const PAL=['#f2b84b','#f0765a','#e04f8a','#5fc9b3','#8ed16f','#a99bf0','#6fb6f2','#4f7be8','#c98b5a','#efe7d2','#ff9f43','#2ed1c1','#c56cf0','#b8e994'];
+const YB={1:[['CSE',7],['IT',3],['ECE',5],['EEE',3],['MECH',3],['CIVIL',2],['AIML',3],['DS',2]],2:[['CSE',6],['IT',3],['ECE',5],['EEE',2],['MECH',3],['CIVIL',2],['AIML',3],['DS',2]],3:[['CSE',6],['IT',3],['ECE',4],['EEE',3],['MECH',2],['CIVIL',2],['AIML',3],['DS',3]],4:[['CSE',5],['IT',2],['ECE',4],['EEE',2],['MECH',2],['CIVIL',1],['AIML',2],['DS',2]]};
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function tierSizes(M){if(M<=10)return[M];const k=clamp(Math.round((M-10)/10),1,4),r=M-10,b=Math.floor(r/k),x=r%k;return[10,...Array.from({length:k},(_,i)=>b+(i<x?1:0))]}
+const SY={};
+[1,2,3,4].forEach(y=>{let n=0;const a=[];YB[y].forEach(([br,c])=>{for(let i=0;i<c;i++)a.push({name:br+' '+String.fromCharCode(65+i),size:10+((n++*37+y*17)%55),yr:y,st:{sh:0,tl:0,dw:lR(3),ws:lR(8),wt:40+lR(200),ww:lR(2),ms:0,mw:lR(3),ys:0}})});
+ a.forEach(x=>{x.st.ms=x.st.ws+lR(15);x.st.ys=x.st.ms+lR(40)});
+ const idx=a.map((_,i)=>i).sort((p,q)=>(p*53+y*7)%97-(q*53+y*7)%97);if(y===3){idx.splice(idx.indexOf(0),1);idx.splice(12,0,0)}
+ let pos=0;tierSizes(a.length).forEach((c,t)=>{for(let j=0;j<c;j++)a[idx[pos++]].tier=t});SY[y]=a});
+const MYSEC=SY[3][0],mates=['Sameer K','Karthik P','Arjun M','Anil K','Harsha B'];
+const prm=mem=>{const N=mem.length,ms=med(mem.map(x=>x.size)),Q=3*ms;return{N,ms,Q,T:clamp(Math.round(.4*N*ms),20,120),w:s=>clamp(Math.round(Q/s.size),1,20)}};
+const LG={yr:3,day:3,wk:2,mo:3,k:3,live:false,wait:0,t:0,over:false,flash:null,log:[],strip:Array(5).fill(null),sched:[],own:new Int8Array(LN*LN).fill(-1),by:new Array(LN*LN).fill(''),reach:[],cnt:[],seq:0,shape:null,lead:-1,lastFam:-1,wal:0,moves:null,snap:null,snapM:null,snapY:null,mvp:{'Ravi Teja':14,'Sameer K':22,'Karthik P':17,'Arjun M':9,'Anil K':12,'Harsha B':6}};
+const fmt=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' am':' pm'),mksched=()=>Array.from({length:5},()=>480+lR(840)).sort((a,b)=>a-b);
+const mmss=t=>String(Math.floor(Math.max(0,t)/60)).padStart(2,'0')+':'+String(Math.max(0,t)%60).padStart(2,'0'),dotc=c=>`<span class="sw" style="background:${c}"></span>`,lg=t=>{LG.log.unshift(t);LG.log=LG.log.slice(0,30)};
+const dRank=()=>LG.mem.map((_,i)=>i).sort((a,b)=>{const x=LG.mem[a].st,y=LG.mem[b].st;return y.sh-x.sh||y.tl-x.tl}),
+ wRank=()=>LG.mem.map((_,i)=>i).sort((a,b)=>{const x=LG.mem[a].st,y=LG.mem[b].st;return y.dw-x.dw||y.ws-x.ws||y.wt-x.wt}),
+ mRank=()=>LG.mem.map((_,i)=>i).sort((a,b)=>{const x=LG.mem[a].st,y=LG.mem[b].st;return y.ww-x.ww||y.ms-x.ms}),
+ yRank=()=>LG.mem.map((_,i)=>i).sort((a,b)=>{const x=LG.mem[a].st,y=LG.mem[b].st;return y.mw-x.mw||y.ys-x.ys});
+const wscores=()=>dRank().map(i=>({i,n:LG.mem[i].name,col:LG.mem[i].col})),tc=t=>SY[3].filter(s=>s.tier===t).length,flow=t=>clamp(Math.round(.25*Math.min(tc(t),tc(t+1))),1,3);
+function build(){LG.tier=MYSEC.tier;LG.mem=SY[3].filter(s=>s.tier===LG.tier);LG.P=prm(LG.mem);LG.me=LG.mem.indexOf(MYSEC);LG.mem.forEach((s,i)=>{s.col=PAL[i%14];s.rem=Math.round(LG.P.w(s)*s.size*.8);s.act=.6+Math.random()*.8});LG.wal=LG.P.w(MYSEC);LG.cnt=LG.mem.map(()=>0);LG.reach=LG.mem.map(()=>0);LG.live=false;LG.own.fill(-1)}
+function fams(T){return[['Diamond Core',()=>{let r=1;while(2*(r+1)**2+2*(r+1)+1<=T)r++;const p=[];for(let x=-r;x<=r;x++)for(let y=-r;y<=r;y++)if(Math.abs(x)+Math.abs(y)<=r)p.push([x,y]);return p}],
+ ['Fortress Block',()=>{const s=Math.max(6,Math.round((T+16)/8)),p=[];for(let x=0;x<s;x++)for(let y=0;y<s;y++)if(!(x>=2&&x<s-2&&y>=2&&y<s-2))p.push([x,y]);return p}],
+ ['Plus Cross',()=>{const a=clamp(Math.round((T-9)/12),1,10),p=[];for(let x=-a-1;x<=a+1;x++)for(let y=-a-1;y<=a+1;y++)if(Math.abs(x)<=1||Math.abs(y)<=1)p.push([x,y]);return p}],
+ ['Twin Towers',()=>{const h=Math.max(4,Math.round(T/6)),p=[];for(let y=0;y<h;y++)for(const x of[0,1,2,7,8,9])p.push([x,y]);return p}],
+ ['Block',()=>{const w=Math.max(4,Math.round(Math.sqrt(T*1.3))),h=Math.max(4,Math.round(T/w)),p=[];for(let x=0;x<w;x++)for(let y=0;y<h;y++)p.push([x,y]);return p}]]}
+function spawn(){let k;do{k=lR(5)}while(k===LG.lastFam);LG.lastFam=k;const[name,fn]=fams(LG.P.T)[k],pts=fn(),mx=Math.min(...pts.map(p=>p[0])),my=Math.min(...pts.map(p=>p[1])),q=pts.map(p=>[p[0]-mx,p[1]-my]),w=Math.max(...q.map(p=>p[0]))+1,h=Math.max(...q.map(p=>p[1]))+1,ox=1+lR(LN-w-1),oy=2+lR(LN-h-2),cells=q.map(p=>(oy+p[1])*LN+ox+p[0]);
+ LG.shape={name,cells,set:new Set(cells),box:{x:ox,y:oy,w,h}};LG.own.fill(-1);LG.by.fill('');LG.cnt=LG.mem.map(()=>0);LG.reach=LG.mem.map(()=>0);LG.seq=0;LG.lead=-1;LG.live=true;LG.t=90;LG.wait=0;lg(`Shape ${LG.k} dropped: ${name}, ${cells.length} tiles. First come, first served.`)}
+function leader(){let b=-1,bc=0;LG.cnt.forEach((v,i)=>{if(v>bc||(v===bc&&bc>0&&LG.reach[i]<LG.reach[b])){b=i;bc=v}});return b}
+function claim(i,sec,who){if(!LG.live||LG.own[i]>=0)return false;LG.own[i]=sec;LG.by[i]=who;LG.cnt[sec]++;LG.reach[sec]=++LG.seq;LG.mem[sec].rem=Math.max(0,LG.mem[sec].rem-1);
+ const l=leader();if(l!==LG.lead){LG.lead=l;lg(`<b>${LG.mem[l].name}</b> takes the lead`)}if(LG.cnt.reduce((a,b)=>a+b,0)>=LG.shape.cells.length)resolve();return true}
+function resolve(){if(!LG.live||LG.flash)return;LG.live=false;const w=leader();LG.mem.forEach((s,i)=>{const c=LG.cnt[i];s.st.tl+=c;s.st.wt+=c;if(i===w){s.st.sh++;s.st.ws++;s.st.ms++;s.st.ys++}});
+ LG.shape.cells.forEach(i=>{if(LG.own[i]===LG.me&&LG.by[i])LG.mvp[LG.by[i]]=(LG.mvp[LG.by[i]]||0)+1});LG.strip[LG.k-1]=w<0?-1:w;
+ lg(w<0?`Shape ${LG.k} closed with no tiles.`:`Shape ${LG.k} won by <b>${LG.mem[w].name}</b> with ${LG.cnt[w]} of ${LG.shape.cells.length} tiles.`);
+ LG.flash={cells:[...LG.shape.cells],col:w<0?'#ffffff':LG.mem[w].col,t:Date.now()};lrefresh();
+ setTimeout(()=>{LG.flash=null;LG.own.fill(-1);if(LG.k>=5)endDay();else{LG.k++;LG.wait=15;lg(`Next drop at ${fmt(LG.sched[LG.k-1])} (demo: 15 seconds)`)}render()},900)}
+function shuffle(){const ts=[...new Set(SY[3].map(s=>s.tier))].sort((a,b)=>a-b),R={};
+ ts.forEach(t=>{R[t]=t===LG.tier?wRank().map(i=>LG.mem[i]):SY[3].filter(s=>s.tier===t).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])});
+ const map=new Map(SY[3].map(s=>[s,s.tier]));for(let t=0;t<ts.length-1;t++){const f=flow(t);R[t].slice(-f).forEach(s=>map.set(s,t+1));R[t+1].slice(0,f).forEach(s=>map.set(s,t))}return{map,R}}
+function endDay(){LG.live=false;const r=dRank();LG.snap={day:LG.day,rows:r.map(i=>({i,n:LG.mem[i].name,col:LG.mem[i].col,sh:LG.mem[i].st.sh,tl:LG.mem[i].st.tl}))};LG.mem[r[0]].st.dw++;
+ LG.mem.forEach(s=>{s.st.sh=0;s.st.tl=0;s.rem=Math.round(LG.P.w(s)*s.size*.8);s.act=.6+Math.random()*.8});LG.strip=Array(5).fill(null);LG.k=1;LG.sched=mksched();LG.wal=LG.P.w(MYSEC);LG.wait=15;LG.own.fill(-1);
+ if(LG.day>=7){LG.over=true;LG.moves=shuffle();S.modal={t:'lweek'}}else{LG.day++;S.modal={t:'lday'}}}
+function newWeek(){const m=LG.moves||shuffle();m.R[LG.tier][0].st.ww++;SY[3].forEach(s=>{s.tier=m.map.get(s);s.st.dw=s.st.ws=s.st.wt=0;s.st.sh=s.st.tl=0});LG.moves=null;LG.wk=LG.wk>=4?1:LG.wk+1;build();LG.day=1;LG.k=1;LG.strip=Array(5).fill(null);LG.sched=mksched();LG.over=false;LG.wait=10;LG.log=[];lg('New week. Leagues reshuffled and tiles recalculated.')}
+function lseed(){build();LG.sched=mksched();for(let k=0;k<2;k++){const w=lR(LG.P.N);LG.strip[k]=w;LG.mem.forEach((s,i)=>{const c=i===w?20+lR(30):lR(12);s.st.tl+=c;s.st.wt+=c;if(i===w){s.st.sh++;s.st.ws++;s.st.ms++;s.st.ys++}})}
+ spawn();LG.t=80;for(let n=0;n<28;n++){const free=LG.shape.cells.filter(i=>LG.own[i]<0),sec=lR(LG.P.N);claim(free[lR(free.length)],sec,sec===LG.me?mates[lR(5)]:LG.mem[sec].name+' student')}lg('Shape 3 is live. Claim tiles before another section does.')}
+function ldraw(){const c=$('#lcv');if(!c)return;const x=c.getContext('2d'),u=c.width/LN,t=Date.now();x.fillStyle='#0d0f14';x.fillRect(0,0,c.width,c.height);
+ x.strokeStyle='#ffffff0a';x.lineWidth=1;x.beginPath();for(let i=0;i<=LN;i++){x.moveTo(i*u+.5,0);x.lineTo(i*u+.5,c.height);x.moveTo(0,i*u+.5);x.lineTo(c.width,i*u+.5)}x.stroke();
+ const cells=LG.live?LG.shape.cells:LG.flash?LG.flash.cells:[];cells.forEach(i=>{const px=i%LN*u,py=Math.floor(i/LN)*u;x.fillStyle=LG.own[i]>=0?LG.mem[LG.own[i]].col:'#ffffff12';x.fillRect(px+1,py+1,u-1,u-1)});
+ if(LG.flash){x.globalAlpha=.4+.4*Math.sin((t-LG.flash.t)/50);x.fillStyle=LG.flash.col;LG.flash.cells.forEach(i=>x.fillRect(i%LN*u,Math.floor(i/LN)*u,u,u));x.globalAlpha=1}
+ if(LG.live){const S2=LG.shape.set;x.strokeStyle=`rgba(242,184,75,${.65+.35*Math.sin(t/260)})`;x.lineWidth=3;x.beginPath();
+  LG.shape.cells.forEach(i=>{const px=i%LN*u,py=Math.floor(i/LN)*u,X=i%LN,Y=Math.floor(i/LN),h=(a,b)=>S2.has(b*LN+a);
+  if(!h(X-1,Y)){x.moveTo(px,py);x.lineTo(px,py+u)}if(!h(X+1,Y)){x.moveTo(px+u,py);x.lineTo(px+u,py+u)}if(!h(X,Y-1)){x.moveTo(px,py);x.lineTo(px+u,py)}if(!h(X,Y+1)){x.moveTo(px,py+u);x.lineTo(px+u,py+u)}});x.stroke()}}
+function headHtml(){const st=LG.over?'Week over':LG.live?`Shape ${LG.k}/5 live ${mmss(LG.t)}`:`Next shape ${mmss(LG.wait)}`;
+ return `<div class="row sp"><span class="chip2 acc">${TN[LG.tier]} league, ${YR[LG.yr-1]} year</span><small style="color:var(--dim)">Day ${LG.day}/7, week ${LG.wk}/4</small><span class="chip2 acc">${st}</span></div>
+ <div class="row sp" style="margin-top:8px"><span>${dotc(MYSEC.col)}<b>${MYSEC.name}</b> <small style="color:var(--dim)">Ravi Teja</small></span><small style="color:var(--dim)">${LG.wal} tiles left today</small></div>`}
+function dropHtml(){if(LG.over)return `<b>The week is over.</b><p style="margin:6px 0 10px;color:var(--dim)">Open the finale to see promotions.</p><button class="btn" data-a="ld-week">Open finale</button>`;
+ if(!LG.live)return `<b>Shape ${LG.k} of 5 drops at ${fmt(LG.sched[LG.k-1])}</b><p style="margin:6px 0 10px;color:var(--dim)">Real drop times are random through the day, with a push alert. Demo: dropping in ${mmss(LG.wait)}.</p><button class="btn" data-a="ld-drop">Drop it now</button>`;
+ const n=LG.shape.cells.length,done=LG.cnt.reduce((a,b)=>a+b,0),chips=LG.cnt.map((v,i)=>({v,i})).filter(x=>x.v).sort((a,b)=>b.v-a.v).slice(0,5).map(x=>`<span class="chip2">${dotc(LG.mem[x.i].col)}${LG.mem[x.i].name} ${x.v}</span>`).join('');
+ return `<div class="row sp"><b>Shape ${LG.k} of 5, ${LG.shape.name}</b><small style="color:var(--dim)">${n} tiles</small></div><small style="display:block;color:var(--dim);margin:4px 0 8px">${done} / ${n} claimed. Closes in ${mmss(LG.t)}. No overwriting, so be quick.</small>
+ <div class="pbar">${LG.cnt.map((v,i)=>v?`<i style="width:${v/n*100}%;background:${LG.mem[i].col}"></i>`:'').join('')}</div><div class="row" style="flex-wrap:wrap;margin-top:8px">${chips||'<small style="color:var(--dim)">No tiles claimed yet</small>'}</div>`}
+const stripHtml=()=>LG.strip.map((w,i)=>{const n=i+1,live=n===LG.k&&LG.live&&!LG.over;return `<div class="dr ${live?'live':''}"><small>#${n}</small>${live?'<b style="color:var(--acc)">LIVE</b>':w===null?`<small>${n<LG.k?'':fmt(LG.sched[i])}</small>`:w<0?'<small>none</small>':`<span class="tag">${dotc(LG.mem[w].col)}${LG.mem[w].name}</span>`}</div>`}).join('');
 const tb=(cols,cells,me,h)=>`<div class="tb ${me?'me':''} ${h?'h':''}" style="grid-template-columns:${cols}">${cells.map(x=>`<span>${x}</span>`).join('')}</div>`;
-function standHtml(){if(S.lst==='today'){const r=dailyRank(),C='26px 1fr 52px 52px';return `<div class="note">Locking a shape above 50% does not end the drop. Every tile you hold at 00:00 is banked, and tiles break ties for the daily crown, so 2nd to 4th place keep fighting.</div>`+tb(C,['#','Section','Shapes','Tiles'],0,1)+r.map((i,k)=>tb(C,[k+1,dot(i)+LS[i][0],L.st[i].shapesToday,L.st[i].tilesToday],i===LME)).join('')}
- if(S.lst==='weekly'){const r=weeklyRank(),C='24px 1fr 38px 50px 46px 74px';return tb(C,['#','Section','Days','Shapes','Tiles','Zone'],0,1)+r.map((i,k)=>{const x=L.st[i];return tb(C,[k+1,dot(i)+LS[i][0],x.daysWon,x.weeklyShapes,x.weeklyTiles,k<3?'<span class="tag" style="--c:#5fc9b3">Promote</span>':k>=7?'<span class="tag" style="--c:#f0765a">Relegate</span>':''],i===LME)}).join('')}
- const m=Object.entries(L.mvp).sort((a,b)=>b[1]-a[1]);return `<div class="note">Your classmates ranked by tiles that were still held when each drop ended.</div>`+m.map((x,k)=>`<div class="item" style="cursor:default">${av(x[0]==='Ravi Teja'?'ravi':x[0].split(' ')[0].toLowerCase())}<span class="grow"><b>${x[0]}${x[0]==='Ravi Teja'?' (you)':''}</b></span>${k<3?'<span class="tag" style="--c:#f2b84b">MVP</span>':''}<b>${x[1]}</b></div>`).join('')}
-function bannerInner(s){s=s||wscores();const t=s[0],r=s.findIndex(x=>x.i===LME)+1,st=L.st[t.i];return `<div class="meta"><span class="av" style="background:${t.col}">${t.n[0]}</span><span class="who"><b>${t.n} leads today</b><small>${st.shapesToday} shapes, ${st.tilesToday} tiles. You are ${LS[LME][0]}, #${r}</small></span><span class="tag" style="--c:${t.col}">open arena</span></div>`}
-function lrefresh(){const s=wscores(),b=$('#topban');if(b){b.innerHTML=bannerInner(s);b.style.setProperty('--c',s[0].col)}
- const set=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};set('#lhead',headHtml());set('#ldrop',dropHtml());set('#lstrip',stripHtml());set('#lfeed',L.log.slice(0,8).join('<br>')||'No activity yet');set('#lstand',standHtml());
- const lb=$('#llab');if(lb){const B=L.shape.box;lb.textContent=L.shape.n+', '+L.shape.cells.length+' tiles';lb.style.left=(B.x+B.w/2)/LN*100+'%';lb.style.top=(B.y-.3)/LN*100+'%'}ldraw()}
+function standHtml(){const nm=i=>dotc(LG.mem[i].col)+LG.mem[i].name,me=i=>i===LG.me,up=LG.tier>0?flow(LG.tier-1):0,dn=tc(LG.tier+1)?flow(LG.tier):0;
+ if(S.lst==='today'){const C='24px 1fr 50px 50px';return `<div class="note">First to claim keeps the tile, so speed decides. Most tiles wins the shape, most shapes wins the day.</div>`+tb(C,['#','Section','Shapes','Tiles'],0,1)+dRank().map((i,k)=>tb(C,[k+1,nm(i),LG.mem[i].st.sh,LG.mem[i].st.tl],me(i))).join('')}
+ if(S.lst==='week'){const C='22px 1fr 34px 46px 42px 70px',r=wRank();return `<div class="note">Most days won decides the week. The top ${up||0} go up a tier and the bottom ${dn||0} go down.</div>`+tb(C,['#','Section','Days','Shapes','Tiles','Zone'],0,1)+r.map((i,k)=>{const x=LG.mem[i].st;return tb(C,[k+1,nm(i),x.dw,x.ws,x.wt,k<up?'<span class="tag acc">Promote</span>':k>=r.length-dn?'<span class="tag">Relegate</span>':''],me(i))}).join('')}
+ if(S.lst==='month'){const C='24px 1fr 56px 56px';return `<div class="note">Most weeks won decides the month.</div>`+tb(C,['#','Section','Weeks','Shapes'],0,1)+mRank().map((i,k)=>tb(C,[k+1,nm(i),LG.mem[i].st.ww,LG.mem[i].st.ms],me(i))).join('')}
+ if(S.lst==='year'){const C='24px 1fr 56px 56px';return `<div class="note">Most months won decides the year.</div>`+tb(C,['#','Section','Months','Shapes'],0,1)+yRank().map((i,k)=>tb(C,[k+1,nm(i),LG.mem[i].st.mw,LG.mem[i].st.ys],me(i))).join('')}
+ const m=Object.entries(LG.mvp).sort((a,b)=>b[1]-a[1]);return `<div class="note">Your classmates ranked by tiles they claimed that counted for ${MYSEC.name}.</div>`+m.map((x,k)=>`<div class="item" style="cursor:default">${av(x[0]==='Ravi Teja'?'ravi':x[0].split(' ')[0].toLowerCase())}<span class="grow"><b>${x[0]}${x[0]==='Ravi Teja'?' (you)':''}</b></span>${k<3?'<span class="tag acc">MVP</span>':''}<b>${x[1]}</b></div>`).join('')}
+function ladderHtml(){const y=S.ly||3,A=SY[y],ts=[...new Set(A.map(s=>s.tier))].sort((a,b)=>a-b),P=LG.P;
+ let h=`<div class="chips">${[1,2,3,4].map(v=>`<button class="chip ${y===v?'on':''}" data-a="ly" data-id="${v}">${YR[v-1]} year</button>`).join('')}</div><div class="note">${A.length} sections in ${YR[y-1]} year. Titan always holds exactly 10. The other tiers share the rest, so the ladder grows with the college.</div>`;
+ h+=ts.map(t=>{const n=A.filter(s=>s.tier===t).length,nx=A.filter(s=>s.tier===t+1).length,f=nx?clamp(Math.round(.25*Math.min(n,nx)),1,3):0;return `<div class="item" style="cursor:default"><span class="grow"><b>${TN[t]}</b><small>${n} sections${t===0?' (fixed)':''}${f?`, ${f} swap with the tier below each week`:''}</small></span>${y===3&&t===LG.tier?'<span class="tag acc">you</span>':''}</div>`}).join('');
+ if(y===3){h+=`<div class="sec">How your league is set</div><div class="card"><p>${P.N} sections, median size ${P.ms}. Each section gets the same daily quota of ${P.Q} tiles (3 per student at the median). Shapes are about ${P.T} tiles (40% of ${P.N} x ${P.ms}). ${MYSEC.name} has ${MYSEC.size} students, so each of you gets ${P.w(MYSEC)} tiles a day. All of this is recalculated every week after promotion and relegation.</p></div>`+tb('1fr 64px 76px',['Section','Students','Tiles each'],0,1)+[...LG.mem].sort((a,b)=>b.size-a.size).map(s=>tb('1fr 64px 76px',[dotc(s.col)+s.name,s.size,P.w(s)],s===MYSEC)).join('')}
+ return h}
+function bannerInner(s){s=s||wscores();const t=s[0],r=s.findIndex(x=>x.i===LG.me)+1,st=LG.mem[t.i].st;return `<div class="meta"><span class="av off">${t.n[0]}</span><span class="who"><b>${t.n} leads today</b><small>${st.sh} shapes, ${st.tl} tiles. You are ${MYSEC.name}, #${r} in ${TN[LG.tier]}</small></span><span class="tag acc">open arena</span></div>`}
+function lrefresh(){const s=wscores(),b=$('#topban');if(b)b.innerHTML=bannerInner(s);
+ const set=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};set('#lhead',headHtml());set('#ldrop',dropHtml());set('#lstrip',stripHtml());set('#lfeed',LG.log.slice(0,8).join('<br>')||'No activity yet');set('#lstand',standHtml());set('#lladder',ladderHtml());
+ const lb=$('#llab');if(lb){if(LG.live){const B=LG.shape.box;lb.style.display='';lb.textContent=LG.shape.name+', '+LG.shape.cells.length+' tiles';lb.style.left=(B.x+B.w/2)/LN*100+'%';lb.style.top=(B.y-.3)/LN*100+'%'}else lb.style.display='none'}ldraw()}
 function wall(){if(!S.lv)S.lv='arena';if(!S.lst)S.lst='today';
- const nav=`<div id="lhead" class="lhead"></div><div class="seg" style="margin:0 0 12px">${[['arena','Arena'],['stand','Standings and MVPs']].map(t=>`<button class="${S.lv===t[0]?'on':''}" data-a="lv" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>`;
- if(S.lv==='stand')return nav+`<div class="seg" style="margin-bottom:12px">${[['today','Today'],['weekly','Weekly division'],['mvp','My MVPs']].map(t=>`<button class="${S.lst===t[0]?'on':''}" data-a="lst" data-id="${t[0]}">${t[1]}</button>`).join('')}</div><div id="lstand"></div>`;
- return nav+`<div class="card" id="ldrop" style="--c:#f2b84b"></div><div style="position:relative"><canvas id="lcv" width="480" height="480" style="width:100%;aspect-ratio:1;display:block;border:2px solid var(--line);border-radius:8px;cursor:crosshair;touch-action:manipulation"></canvas><div id="llab" class="llab"></div></div>
- <div class="sec">Today's 10 shape drops</div><div class="strip" id="lstrip"></div><div class="sec">Live feed</div><div class="log" id="lfeed"></div>
- <details class="card" style="--c:#8f93a3;margin-top:16px"><summary>Prototype demo controls</summary><div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn g" data-a="ld-refill">+3 Refill tiles</button><button class="btn g" data-a="ld-rival">Simulate rival push</button><button class="btn g" data-a="ld-end">End interval and tally</button><button class="btn g" data-a="ld-day">Advance day</button><button class="btn g" data-a="ld-week">End week</button></div></details>`}
-const NAV=[['feed','Feed'],['wall','League'],['chats','Chats'],['clubs','Clubs'],['find','Find'],['me','Me']];
+ const nav=`<div id="lhead" class="lhead"></div><div class="seg" style="margin:0 0 12px">${[['arena','Arena'],['stand','Standings'],['ladder','Ladder']].map(t=>`<button class="${S.lv===t[0]?'on':''}" data-a="lv" data-id="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+ if(S.lv==='stand')return nav+`<div class="seg" style="margin-bottom:12px">${[['today','Day'],['week','Week'],['month','Month'],['year','Year'],['mvp','MVPs']].map(t=>`<button class="${S.lst===t[0]?'on':''}" data-a="lst" data-id="${t[0]}">${t[1]}</button>`).join('')}</div><div id="lstand"></div>`;
+ if(S.lv==='ladder')return nav+`<div id="lladder"></div>`;
+ return nav+`<div class="card" id="ldrop"></div><div style="position:relative"><canvas id="lcv" width="520" height="520" style="width:100%;aspect-ratio:1;display:block;border:2px solid var(--line);border-radius:8px;cursor:crosshair;touch-action:manipulation"></canvas><div id="llab" class="llab"></div></div>
+ <div class="sec">Today's 5 shapes</div><div class="strip" id="lstrip"></div><div class="sec">Live feed</div><div class="log" id="lfeed"></div>
+ <details class="card" style="margin-top:16px"><summary>Prototype demo controls</summary><div class="row" style="flex-wrap:wrap;margin-top:10px"><button class="btn g" data-a="ld-drop">Drop shape now</button><button class="btn g" data-a="ld-rival">Simulate rival rush</button><button class="btn g" data-a="ld-refill">Refill my tiles</button><button class="btn g" data-a="ld-day">End day</button><button class="btn g" data-a="ld-week">End week</button><button class="btn g" data-a="ld-month">End month</button><button class="btn g" data-a="ld-year">End year</button></div></details>`}
+const NAV=[['feed','Feed'],['events','Events'],['wall','League'],['clubs','Clubs'],['find','Find'],['me','Me']];
+const chatUnread=()=>S.joined.some(i=>!G[i].c&&(G[i].u||0)>0);
 function render(){const A=$('#app'),af=document.activeElement,id=af&&af.id,pos=af&&af.selectionStart,sc=$('main')?$('main').scrollTop:0;
  if(S.auth<3)A.innerHTML=auth();
- else if(S.tab==='chats'&&S.open)A.innerHTML=chat()+modal();
- else A.innerHTML=`<header><div class="logo">campus<i>_</i></div><div class="row"><span class="chip2">GCET</span><button class="ic" data-a="notif">${svg('bell')}<i></i></button></div></header><main>${{feed,wall,chats,clubs,find,me}[S.tab]()}</main><nav>${NAV.map(n=>`<button class="${S.tab===n[0]?'on':''}" data-a="tab" data-id="${n[0]}">${svg(n[0])}${n[1]}</button>`).join('')}</nav>${modal()}`;
+ else if(S.open)A.innerHTML=`<div class="shell" id="shell">${chat()}</div>${modal()}`;
+ else A.innerHTML=`<div class="shell" id="shell"><header><div class="logo">campus<i>_</i></div><div class="row"><span class="chip2">GCET</span><button class="ic" data-a="notif" aria-label="Notifications">${svg('bell')}<i></i></button><button class="ic" data-a="go-chats" aria-label="Chats">${svg('chats')}${chatUnread()?'<i></i>':''}</button></div></header><main id="main">${{feed,events,wall,chats,clubs,find,me}[S.tab]()}</main><nav>${NAV.map(n=>`<button class="${S.tab===n[0]?'on':''}" data-a="tab" data-id="${n[0]}">${svg(n[0])}${n[1]}</button>`).join('')}</nav></div>${modal()}`;
  const mn=$('main');if(mn)mn.scrollTop=S.rs?0:sc;S.rs=0;lrefresh();const ms=$('#msgs');if(ms)ms.scrollTop=ms.scrollHeight;
  if(id&&$('#'+id)&&!S.modal){const e=$('#'+id);e.focus();try{e.setSelectionRange(pos,pos)}catch(_){}}}
-function finish(p,role){const r=p.roles.find(x=>x[0]===role),g=r[1];S.applied.push(p.id);if(!S.joined.includes(g))S.joined.push(g);S.modal=null;render();toast('Applied. Added to '+G[g].n)}
+function readLinkedGroups(p){
+ const linked=[];
+ (p.form||[]).forEach((q,qi)=>{
+  if(q.type!=='select')return;
+  if(q.multi){document.querySelectorAll(`[data-ans="${qi}"]:checked`).forEach(el=>{const o=q.opts[+el.value];if(o&&o.g)linked.push(o.g)});}
+  else{const el=document.querySelector(`[data-ans="${qi}"]`);const o=el&&q.opts[+el.value];if(o&&o.g)linked.push(o.g);}
+ });
+ return [...new Set(linked)];
+}
+function finish(p,groups){
+ S.applied.push(p.id);
+ const added=[];
+ (groups||[]).forEach(g=>{if(G[g]&&!S.joined.includes(g)){S.joined.push(g);G[g].k=(G[g].k||0)+1;added.push(G[g].n)}});
+ S.modal=null;render();
+ toast(added.length?'Submitted! Added to '+added.join(', '):'Application submitted!');
+}
 function reply(k){const g=G[k];S.typing=k;render();setTimeout(()=>{S.typing=null;const o=g.dm||(g.m.map(m=>m[0]).filter(x=>x!=='ravi')[0]||'priya');g.m.push([o,['Sounds good.','Yes, let me check and tell you.','Cool, see you there.','Can you share more details?'][Math.floor(Math.random()*4)],now()]);if(S.open===k)render()},1300)}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id,p=PS(id),m=S.modal;
  if(a==='ov'){if(e.target!==el)return;S.modal=null}
- else if(a==='tab'){if(id==='wall')S.wh=1;S.tab=id;S.open=null;S.club=null;S.cc=null;S.modal=null;S.rs=1}
- else if(a==='tag')S.tag=id;else if(a==='ct'){S.ct=id;S.cc=null}
+ else if(a==='tab'){if(id==='wall')S.wh=1;S.tab=id;S.open=null;S.club=null;S.modal=null;S.rs=1}
+ else if(a==='go-chats'){if(S.tab!=='chats')S.prevTab=S.tab;S.tab='chats';S.open=null;S.modal=null;S.rs=1}
+ else if(a==='chats-back'){S.tab=S.prevTab||'feed';S.open=null;S.rs=1}
+ else if(a==='tag')S.tag=id;else if(a==='evf')S.evFilter=id;else if(a==='ct')S.ct=id;
  else if(a==='dismiss')S.dismissed=true;
  else if(a==='back'){if(S.open){S.open=null}else S.club=null;S.rs=1}
  else if(a==='open'){S.open=id;S.draft='';if(G[id].u)G[id].u=0}
- else if(a==='club'){S.club=id;S.rs=1}
- else if(a==='ccopen'){S.cc=id;S.rs=1}else if(a==='ccback')S.cc=null;
- else if(a==='ccgo'){S.tab='chats';S.ct='club';S.cc=id;S.club=null;S.rs=1}
+ else if(a==='club'){S.club=id;S.clubTab='groups';S.rs=1}
+ else if(a==='club-tab')S.clubTab=id;
+ else if(a==='club-post')openBuilder({clubId:id,isEvent:false});
+ else if(a==='club-group')S.modal={t:'group',clubId:id};
+ else if(a==='new-post')openBuilder({isEvent:false});
+ else if(a==='new-event')openBuilder({isEvent:true});
  else if(a==='close')S.modal=null;
  else if(a==='notif')S.modal={t:'notif'};else if(a==='menu')S.modal={t:'menu'};
- else if(a==='new-post')S.modal={t:'post'};else if(a==='new-group')S.modal={t:'group'};else if(a==='req-club')S.modal={t:'club'};
+ else if(a==='new-group')S.modal={t:'group'};else if(a==='req-club')S.modal={t:'club'};
  else if(a==='detail')S.modal={t:'detail',id};
  else if(a==='person')S.modal={t:'person',id};
  else if(a==='report'){S.modal=null;render();return toast('Report sent to the college account')}
@@ -283,48 +395,100 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='join'){if(!S.joined.includes(p.g)){S.joined.push(p.g);S.modal=null;render();toast('Joined '+G[p.g].n);return}}
  else if(a==='join-g'){S.joined.push(id);toast('Joined '+G[id].n)}
  else if(a==='join-club'){const c=CL(id);S.mem.push(id);c.mem++;S.joined.push(c.gr[0]);toast('Joined '+c.n)}
- else if(a==='dm'){if(p.u==='ravi'){return toast('This is your post. Others see this button.')}S.modal=null;S.tab='chats';S.ct='dm';S.open=dmOf(p.u)}
- else if(a==='msg-p'){S.modal=null;S.tab='chats';S.ct='dm';S.open=dmOf(id)}
+ else if(a==='dm'){if(p.u==='ravi'){return toast('This is your post. Others see this button.')}S.modal=null;if(S.tab!=='chats')S.prevTab=S.tab;S.tab='chats';S.ct='dm';S.open=dmOf(p.u)}
+ else if(a==='msg-p'){S.modal=null;if(S.tab!=='chats')S.prevTab=S.tab;S.tab='chats';S.ct='dm';S.open=dmOf(id)}
  else if(a==='apply'){if(!S.applied.includes(p.id))S.modal={t:'apply',id}}
- else if(a==='to-pay')S.modal={t:'pay',id:m.id,role:$('#f-r').value,pm:0};
+ else if(a==='to-pay')S.modal={t:'pay',id:m.id,groups:readLinkedGroups(PS(m.id)),pm:0};
  else if(a==='pm')m.pm=id;
- else if(a==='pay'){if(m.busy)return;m.busy=1;render();const mm=m;setTimeout(()=>finish(PS(mm.id),mm.role),1100);return}
- else if(a==='submit-apply'){return finish(PS(m.id),$('#f-r').value)}
- else if(a==='cta-ch'){return}
- else if(a==='save-post'){const t=$('#f-t').value.trim();if(!t)return toast('Add a title');const c=$('#f-c').value,np={id:Date.now(),u:'ravi',tag:$('#f-g').value,t:'now',title:t,desc:$('#f-d').value,cta:c};
-  if(c==='join'){const k='g_u'+Date.now();G[k]={n:t,k:1,m:[]};np.g=k;S.joined.push(k)}
-  if(c==='apply'){const cl=CL('photo'),fee=+($('#f-fee').value||0);np.club=cl.n;np.fee=fee;np.roles=$('#f-roles').value.split(',').map(x=>x.trim()).filter(Boolean).map((r,i)=>{const k='g_r'+Date.now()+i;G[k]={n:r,c:'photo',gate:1,k:0,m:[]};cl.gr.push(k);return[r,k]})}
-  S.posts.unshift(np);S.modal=null;S.tab='feed';S.tag='all';S.rs=1}
- else if(a==='save-group'){const n=$('#f-n').value.trim();if(!n)return toast('Name the group');const k='g_u'+Date.now();G[k]={n,k:5,m:[]};S.joined.unshift(k);S.modal=null;S.tab='chats';S.ct='group';S.open=k}
+ else if(a==='pay'){if(m.busy)return;m.busy=1;render();const mm=m;setTimeout(()=>finish(PS(mm.id),mm.groups),1100);return}
+ else if(a==='submit-apply'){const ps=PS(m.id);return finish(ps,readLinkedGroups(ps))}
+ else if(a==='q-add'){m.qs.push({id:Date.now(),type:'text',label:'',multi:false,opts:[{label:'Option 1',g:''}]})}
+ else if(a==='q-del'){m.qs.splice(+el.dataset.qi,1)}
+ else if(a==='opt-add'){m.qs[+el.dataset.qi].opts.push({label:'',g:''})}
+ else if(a==='opt-del'){m.qs[+el.dataset.qi].opts.splice(+el.dataset.oi,1)}
+ else if(a==='save-builder'){
+  const title=m.title.trim();if(!title)return toast('Add a title');
+  const cl=m.clubId?CL(m.clubId):null;
+  const np={id:Date.now(),u:'ravi',tag:m.tag,vis:m.vis,scope:m.scope,when:m.when.trim(),t:'now',title,desc:m.desc.trim(),cta:m.cta==='form'?'apply':m.cta};
+  if(cl){np.club=cl.n;np.clubId=cl.id}
+  if(m.cta==='join'){const k='g_u'+Date.now();G[k]={n:title,c:cl?cl.id:undefined,k:1,m:[]};np.g=k;S.joined.push(k);if(cl)cl.gr.push(k)}
+  if(m.cta==='form'){
+   np.fee=Math.max(0,+m.fee||0);np.upi=(m.upi||'').trim();
+   np.form=m.qs.filter(q=>q.label.trim()).map(q=>({id:q.id,type:q.type,label:q.label.trim(),multi:!!q.multi,opts:q.opts.filter(o=>o.label.trim()).map(o=>({label:o.label.trim(),g:o.g||''}))}));
+  }
+  S.posts.unshift(np);S.modal=null;
+  if(m.vis==='events')S.tab='events';else if(!cl)S.tab='feed';
+  S.tag='all';S.rs=1;toast(cl?'Published on behalf of '+cl.n:'Published!');
+ }
+ else if(a==='save-group'){
+  const n=$('#f-n').value.trim();if(!n)return toast('Name the group');
+  const k='g_u'+Date.now();
+  if(m.clubId){const cl=CL(m.clubId),gate=$('#f-gate')&&$('#f-gate').checked;G[k]={n,c:cl.id,gate:gate?1:0,k:1,m:[]};cl.gr.push(k);S.joined.push(k);S.modal=null;toast('Created '+n+' in '+cl.n)}
+  else{G[k]={n,k:5,m:[]};S.joined.unshift(k);S.modal=null;S.tab='chats';S.ct='group';S.open=k}
+ }
  else if(a==='save-club'){S.modal=null;render();return toast('Request sent to the college account')}
  else if(a==='send'){const i=$('#msg');const v=i.value.trim();if(!v)return;G[S.open].m.push(['ravi',v,now()]);S.draft='';i.value='';const k=S.open;render();$('#msg').focus();reply(k);return}
  else if(a==='block'){S.joined=S.joined.filter(x=>x!==S.open);S.open=null;S.modal=null;render();return toast('User blocked')}
  else if(a==='leave'){S.joined=S.joined.filter(x=>x!==S.open);S.open=null;S.modal=null;render();return toast('You left the group')}
- else if(a==='dl'){const rows=[['Name','Roll','Mobile','Email','Payment','Selection'],['Sameer K','22R11A0571','98XXXXXX11','sameer@gcet.edu.in','Paid','Photographer'],['Nisha T','22R11A0612','97XXXXXX42','nisha@gcet.edu.in','Paid','Videographer'],['Aman D','23R11A0490','99XXXXXX03','aman@gcet.edu.in','Pending','Photographer']];
+ else if(a==='dl'){const rows=[['Name','Roll','Section','Mobile','Email','Payment','Selection'],['Sameer K','22R11A0571','A','98XXXXXX11','sameer@gcet.edu.in','Paid','Photographer'],['Nisha T','22R11A0612','A','97XXXXXX42','nisha@gcet.edu.in','Paid','Videographer'],['Aman D','23R11A0490','B','99XXXXXX03','aman@gcet.edu.in','Pending','Photographer']];
   const u=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'})),l=document.createElement('a');l.href=u;l.download='group-info.csv';l.click();S.modal=null;render();return toast('Downloaded group-info.csv')}
  else if(a==='int'){S.int=S.int.includes(id)?S.int.filter(x=>x!==id):[...S.int,id]}
  else if(a==='aint'){S.int=S.int.includes(id)?S.int.filter(x=>x!==id):[...S.int,id]}
  else if(a==='lv'){S.lv=id}
  else if(a==='lst'){S.lst=id}
- else if(a==='ld-refill'){L.wal[shiftOf()]=3;toast('Wallet refilled to 3 / 3');return lrefresh()}
- else if(a==='ld-rival'){const r=1+lR(9);let n=0;for(let k=0;k<3;k++)if(lbot(r,1))n++;toast(LS[r][0]+' pushed '+n+' tiles');return lrefresh()}
- else if(a==='ld-end'){resolve();return}
+ else if(a==='ly'){S.ly=+id}
+ else if(a==='ld-drop'){if(!LG.live&&!LG.over&&!LG.flash)spawn();return lrefresh()}
+ else if(a==='ld-refill'){LG.wal=LG.P.w(MYSEC);toast('Tiles refilled');return lrefresh()}
+ else if(a==='ld-rival'){if(!LG.live){if(LG.over||LG.flash)return;spawn()}const r=(LG.me+1+lR(LG.P.N-1))%LG.P.N;let n=0;for(let k=0;k<18;k++){const free=LG.shape.cells.filter(i=>LG.own[i]<0);if(!free.length||!LG.live)break;if(claim(free[lR(free.length)],r,LG.mem[r].name+' student'))n++}toast(LG.mem[r].name+' rushed '+n+' tiles');return lrefresh()}
  else if(a==='ld-day'){endDay()}
- else if(a==='ld-week'){L.over=true;S.modal={t:'lweek'}}
+ else if(a==='ld-week'){LG.over=true;LG.live=false;LG.moves=LG.moves||shuffle();S.modal={t:'lweek'}}
+ else if(a==='ld-month'){const r=mRank();LG.snapM=r.map(i=>({n:LG.mem[i].name,col:LG.mem[i].col,v:LG.mem[i].st.ww,s:LG.mem[i].st.ms}));LG.mem[r[0]].st.mw++;LG.mem.forEach(s=>{s.st.ww=0;s.st.ms=0});LG.mo++;S.modal={t:'lmonth'}}
+ else if(a==='ld-year'){const r=yRank();LG.snapY=r.map(i=>({n:LG.mem[i].name,col:LG.mem[i].col,v:LG.mem[i].st.mw,s:LG.mem[i].st.ys}));LG.mem.forEach(s=>{s.st.mw=0;s.st.ys=0});LG.mo=1;S.modal={t:'lyear'}}
  else if(a==='lnew'){newWeek();S.modal=null}
  else if(a==='logout'){S.auth=0}
  else if(a==='a1'){const v=$('#em').value.trim();if(!/@.+\.(edu|ac)\.in$/i.test(v))return toast('Use your college email');S.email=v;S.auth=1}
  else if(a==='a2'){if(($('#otp').value||'').length<6)return toast('Enter the 6 digit code');S.auth=2}
  else if(a==='a3'){S.auth=3;S.tab='feed'}
  render()});
-document.addEventListener('change',e=>{if(e.target.id==='f-c'&&S.modal){const d=[$('#f-t').value,$('#f-d').value,$('#f-g').value];S.modal={t:'post',apply:e.target.value==='apply'};render();$('#f-t').value=d[0];$('#f-d').value=d[1];$('#f-g').value=d[2];$('#f-c').value=e.target.value}});
-document.addEventListener('input',e=>{if(e.target.id==='msg')S.draft=e.target.value;if(e.target.id==='q'){S.q=e.target.value;render()}});
+document.addEventListener('change',e=>{
+ const m=S.modal;if(!m||m.t!=='builder')return;
+ const t=e.target;
+ if(t.id==='b-tag'){m.tag=t.value;render()}
+ else if(t.id==='b-vis'){m.vis=t.value;render()}
+ else if(t.id==='b-scope'){m.scope=t.value}
+ else if(t.id==='b-cta'){m.cta=t.value;render()}
+ else if(t.dataset.qb==='type'){m.qs[+t.dataset.qi].type=t.value;render()}
+ else if(t.dataset.qb==='multi'){m.qs[+t.dataset.qi].multi=t.checked}
+ else if(t.dataset.qb==='optg'){m.qs[+t.dataset.qi].opts[+t.dataset.oi].g=t.value}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id==='msg')S.draft=t.value;
+ if(t.id==='q'){S.q=t.value;render()}
+ const m=S.modal;if(!m||m.t!=='builder')return;
+ if(t.id==='b-title')m.title=t.value;
+ else if(t.id==='b-desc')m.desc=t.value;
+ else if(t.id==='b-when')m.when=t.value;
+ else if(t.id==='b-fee')m.fee=t.value;
+ else if(t.id==='b-upi')m.upi=t.value;
+ else if(t.dataset.qb==='label')m.qs[+t.dataset.qi].label=t.value;
+ else if(t.dataset.qb==='opt')m.qs[+t.dataset.qi].opts[+t.dataset.oi].label=t.value;
+});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='msg')$('[data-a=send]').click()});
-document.addEventListener('click',e=>{if(e.target.id!=='lcv'||L.flash||L.over)return;const r=e.target.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*LN),y=Math.floor((e.clientY-r.top)/r.height*LN),i=y*LN+x;
- if(!L.shape.set.has(i))return toast('Tap inside the glowing active shape!');const k=shiftOf();if(L.wal[k]<1)return toast('No '+k+' tiles left this shift');if(L.own[i]===LME)return toast('Your section already owns this tile');
- lpaint(i,LME,'Ravi Teja');L.wal[k]--;lrefresh()});
-lseed();setInterval(()=>{if(S.auth>=3&&!L.flash&&!L.over){L.tLeft--;if(L.tLeft<=0)resolve();else lrefresh()}},1000);
-setInterval(()=>{if(S.auth>=3&&!L.flash&&!L.over&&lbot(Math.random()<.15?0:1+lR(9)))lrefresh()},3500);setInterval(ldraw,120);
+document.addEventListener('click',e=>{if(e.target.id!=='lcv')return;const r=e.target.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*LN),y=Math.floor((e.clientY-r.top)/r.height*LN),i=y*LN+x;
+ if(!LG.live)return toast('No shape is live. Next drop at '+fmt(LG.sched[LG.k-1]));if(!LG.shape.set.has(i))return toast('Tap inside the glowing shape');if(LG.own[i]>=0)return toast('Already captured. No overwriting');if(LG.wal<1)return toast('Out of tiles today');
+ LG.wal--;claim(i,LG.me,'Ravi Teja');lrefresh()});
+/* Instagram-style horizontal swipe between Feed and Chats */
+let swX=0,swY=0,swOn=false;
+document.addEventListener('pointerdown',e=>{if(S.auth<3||S.modal||S.open||(S.tab!=='feed'&&S.tab!=='chats'))return;if(e.target.closest('.chips,input,textarea,select'))return;swX=e.clientX;swY=e.clientY;swOn=true});
+document.addEventListener('pointermove',e=>{if(!swOn)return;const dx=e.clientX-swX,dy=e.clientY-swY;if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){swOn=false;const sh=$('#shell');if(sh)sh.style.transform='';return}
+ if(Math.abs(dx)>10){const sh=$('#shell');if(!sh)return;sh.style.transition='none';if(S.tab==='feed'&&dx<0)sh.style.transform=`translateX(${Math.max(dx,-120)}px)`;else if(S.tab==='chats'&&dx>0)sh.style.transform=`translateX(${Math.min(dx,120)}px)`}});
+document.addEventListener('pointerup',e=>{if(!swOn)return;swOn=false;const dx=e.clientX-swX,sh=$('#shell');if(sh){sh.style.transition='';sh.style.transform=''}
+ if(S.tab==='feed'&&dx<-70){S.prevTab='feed';S.tab='chats';S.rs=1;render()}else if(S.tab==='chats'&&dx>70){S.tab=S.prevTab||'feed';S.rs=1;render()}});
+document.addEventListener('pointercancel',()=>{swOn=false;const sh=$('#shell');if(sh){sh.style.transition='';sh.style.transform=''}});
+lseed();
+setInterval(()=>{if(S.auth>=3&&!LG.over&&!LG.flash){if(LG.live){LG.t--;if(LG.t<=0)resolve()}else{LG.wait--;if(LG.wait<=0)spawn()}lrefresh()}},1000);
+setInterval(()=>{if(S.auth>=3&&LG.live&&!LG.flash){const free=LG.shape.cells.filter(i=>LG.own[i]<0);LG.mem.forEach((s,i)=>{if(!LG.live||!free.length||s.rem<1||Math.random()>.1*s.act)return;const k=lR(free.length),t=free.splice(k,1)[0];claim(t,i,i===LG.me?mates[lR(5)]:s.name+' student')});lrefresh()}},350);setInterval(ldraw,120);
 render();
 </script>
 </body>
